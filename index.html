@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talabalar arxivi</title>
+<meta name="description" content="3-semestr fanlari bo'yicha ma'ruza va amaliy konspektlar: fan, dars raqami yoki mavzu bo'yicha toping.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3fa8'/%3E%3Cpath d='M10 0v32' stroke='%23ff5a5f' stroke-width='2'/%3E%3Cpath d='M14 11h12M14 17h12M14 23h8' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/">Talabalar arxivi</a>
+  <form id="qidiruv" role="search">
+    <input id="q" type="search" placeholder="Mavzu, masalan: matritsa" aria-label="Mavzu bo'yicha qidirish" autocomplete="off">
+  </form>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <p>Konspektlarni SATT 0125 guruhi talabasi Amirjon dars paytida o'z qo'li bilan yozgan. Xato bo'lishi mumkin: mavzuni tushunib, o'z so'zing bilan yoz.</p>
+</footer>
+<dialog id="korish" aria-label="Rasmni kattalashtirib ko'rish">
+  <div class="panel">
+    <span id="kNom"></span>
+    <button id="kKichik" type="button" aria-label="Kichraytirish">−</button>
+    <button id="kKatta" type="button" aria-label="Kattalashtirish">+</button>
+    <button id="kBur" type="button">Burish</button>
+    <button id="kYop" type="button">Yopish</button>
+  </div>
+  <div class="sahna" id="sahna" tabindex="0"><img id="kRasm" alt=""></div>
+  <button id="kOldin" class="yon chap" type="button" aria-label="Oldingi bet">‹</button>
+  <button id="kKeyin" class="yon ong" type="button" aria-label="Keyingi bet">›</button>
+</dialog>
+<noscript>Sayt ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

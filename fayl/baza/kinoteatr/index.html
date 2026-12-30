@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinoteatr kassasi: ma'lumotlar bazasi loyihasi</title>
+<meta name="description" content="Kinoteatr chiptalarini sotish tizimi. Brauzer ichidagi PostgreSQL'da ishlaydi, har bir amalning SQL so'rovi va mavzusi ko'rinadi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3fa8'/%3E%3Cpath d='M6 11h20v4a2 2 0 0 0 0 4v4H6v-4a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3Cpath d='M19 12v10' stroke='%23ff5a5f' stroke-width='2' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ilova.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">Kinoteatr kassasi</span>
+  <nav id="tablar" aria-label="Bo'limlar">
+    <a href="#kassa">Kassa</a><a href="#hisobot">Hisobot</a><a href="#mavzular">Mavzular</a><a href="#sql">SQL yozish</a><a href="#baza">Baza sxemasi</a>
+  </nav>
+</header>
+<div class="tana">
+  <main id="oyna" tabindex="-1"><p class="yuk" role="status">PostgreSQL ishga tushmoqda, birinchi marta bir necha soniya ketadi.</p></main>
+  <aside id="yon" aria-label="Bazaga ketgan so'rov">
+    <h2>Bazaga ketgan so'rov</h2>
+    <div id="yMavzu"></div>
+    <pre tabindex="0"><code id="ySql">Hali so'rov yo'q</code></pre>
+    <p id="yHolat" role="status"></p>
+  </aside>
+</div>
+<script src="mavzular.js"></script>
+<script src="kino-sql.js"></script>
+<script src="ilova.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111f"><title>ELEKTRONIKA PRO LAB</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142943;--text:#eaf4ff;--muted:#9bb0c8;--cyan:#36d9ff;--green:#45e0a0;--orange:#ffbd59;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#123453 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,Arial}
+header{padding:18px 16px 14px;background:#081525eF;border-bottom:1px solid #24415d;position:sticky;top:0;z-index:5}
+h1{font-size:21px;margin:0;letter-spacing:1px}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#091727;position:sticky;top:70px;z-index:4}
+nav button,.btn{border:1px solid #31516d;background:#142943;color:var(--text);padding:10px 13px;border-radius:12px;white-space:nowrap;font-weight:650}
+nav button.active,.btn.primary{background:linear-gradient(120deg,#087da5,#1652a0);border-color:#39d8ff}
+main{padding:14px;max-width:900px;margin:auto}.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(145deg,#12243a,#0d1b2c);border:1px solid #29445f;border-radius:17px;padding:14px;margin:10px 0;box-shadow:0 8px 25px #0003}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 7px;color:#bcecff}
+.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+button{cursor:pointer}.btn{margin:4px 3px 4px 0}.btn:active{transform:scale(.98)}
+input,select{background:#071727;color:var(--text);border:1px solid #34516b;border-radius:10px;padding:10px;max-width:100%}
+label{font-size:13px;color:#b6c9dc;display:block;margin:8px 0 4px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.part{background:#102b43;border:1px solid #315c79;border-radius:12px;padding:10px 4px;text-align:center;color:#e9f7ff;font-size:12px}
+.part b{display:block;font-size:22px;margin-bottom:3px}
+#board{width:100%;height:470px;background:radial-gradient(#29445b 1px,transparent 1px),#081726;background-size:18px 18px;border:1px solid #31516d;border-radius:14px;position:relative;overflow:hidden;touch-action:none}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.node{position:absolute;width:100px;min-height:70px;border:1px solid #4b7899;background:#132c45;border-radius:13px;text-align:center;padding:8px 4px;box-shadow:0 5px 12px #0007;z-index:2;user-select:none}
+.node.selected{outline:2px solid var(--orange)}.node .symbol{font-size:24px}.node .name{font-size:11px;font-weight:700}.term{display:inline-block;width:13px;height:13px;border-radius:50%;background:#f7c85e;border:2px solid #fff;margin:4px 8px 0;cursor:pointer}
+.term.picked{background:#ff647c;transform:scale(1.3)}.term{touch-action:none}#wires line{pointer-events:none}
+.status{padding:10px;border-radius:11px;background:#0b1a2a;color:#bfe8ff;font-size:13px;margin-top:8px}
+.metric{font-size:22px;font-weight:800;color:var(--green)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quizopt{display:block;width:100%;text-align:left;margin:6px 0}.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;color:#7890a8;font-size:11px;padding:20px}
+@media(max-width:420px){.parts{grid-template-columns:repeat(3,1fr)}#board{height:500px}.node{width:91px}}
+
+#topicSearch{width:100%;margin:8px 0}
+.topicHint{font-size:12px;color:var(--muted)}
+.node .value{font-size:10px;color:#9fdfff}
+.termrow{display:flex;align-items:center;justify-content:center;gap:2px}.pinlabel{font-size:9px;color:#9bb0c8}.term{margin:4px 5px 0;width:15px;height:15px;box-shadow:0 0 5px #f7c85e88}#physInputs input{width:100%}#physResult{white-space:pre-line;line-height:1.6}
+.node.glow{box-shadow:0 0 24px #ffe66d;border-color:#ffe66d}
+</style></head>
+<body>
+<header><h1>⚡ ELEKTRONIKA PRO LAB</h1><p>Interaktiv elektronika laboratoriyasi • O‘zbek tilida</p></header>
+<nav id="nav">
+<button class="active" data-page="lab">Laboratoriya</button><button data-page="radio">📻 Radio</button><button data-page="meter">Asboblar</button><button data-page="learn">Darslik</button><button data-page="projects">Loyihalar</button><button data-page="physics">Fizika</button><button data-page="quiz">Test</button>
+</nav>
+<main>
+<section id="lab" class="page active">
+<div class="card"><h2>🔧 Sxema yig‘ish maydoni</h2><p class="muted">Kerakli elementni alohida qo‘shing. Sariq kontaktlarni navbat bilan bosib sim ulang. Elementni sudrab joyini o‘zgartiring. Element ustiga ikki marta bosib qiymatini o‘zgartiring.</p>
+<div class="parts">
+<button class="part" onclick="addPart('battery')"><b>🔋</b>Batareya (5 V)</button>
+<button class="part" onclick="addPart('cell')"><b>🔋</b>Galvanik element</button>
+<button class="part" onclick="addPart('wire')"><b>〰️</b>Sim</button>
+<button class="part" onclick="addPart('resistor')"><b>〰️</b>Rezistor (220 Ω)</button>
+<button class="part" onclick="addPart('variable')"><b>🎚️</b>O‘zgaruvchan rezistor</button>
+<button class="part" onclick="addPart('led')"><b>💡</b>LED</button>
+<button class="part" onclick="addPart('switch')"><b>⏻</b>Kalit</button>
+<button class="part" onclick="addPart('capacitor')"><b>║</b>Kondensator</button>
+<button class="part" onclick="addPart('inductor')"><b>🌀</b>Induktor</button>
+<button class="part" onclick="addPart('motor')"><b>⚙️</b>Motor</button>
+<button class="part" onclick="addPart('voltmeter')"><b>📟</b>Voltmetr</button>
+<button class="part" onclick="addPart('ammeter')"><b>📟</b>Ampermetr</button>
+<button class="part" onclick="addPart('ohmmeter')"><b>📟</b>Ommetr</button>
+<button class="part" onclick="addPart('diode')"><b>▶</b>Diod</button>
+<button class="part" onclick="addPart('transistor')"><b>🔺</b>Tranzistor</button>
+<button class="part" onclick="addPart('lamp')"><b>🔆</b>Chiroq</button>
+<button class="part" onclick="addPart('antenna')"><b>📡</b>Antenna</button>
+<button class="part" onclick="addPart('tuning')"><b>🎚️</b>Sozlash kondensatori</button>
+<button class="part" onclick="addPart('speaker')"><b>🔊</b>Karnay</button>
+<button class="part" onclick="addPart('ground')"><b>⏚</b>Yerga ulash</button>
+<button class="part" onclick="addPart('amplifier')"><b>📶</b>Kuchaytirgich</button>
+</div>
+<div class="row" style="margin:9px 0"><button class="btn" onclick="preset()">💡 LED sxemasini yig‘ish</button><button class="btn" onclick="seriesPreset()">Ketma-ket sxema</button><button class="btn" onclick="parallelPreset()">Parallel sxema</button></div>
+<div class="status">🔌 Simni ulash: kontakt ustiga barmoqni bosib ushlab, ikkinchi kontaktga torting. Xohlasangiz, ikkita kontaktni navbat bilan bosish ham mumkin.</div>
+<div class="row" style="margin:8px 0"><label style="flex:1">Sim rangi <select id="wireColor"><option value="#36d9ff">Ko‘k</option><option value="#ff647c">Qizil</option><option value="#45e0a0">Yashil</option><option value="#ffbd59">Sariq</option><option value="#eaf4ff">Oq</option></select></label><button class="btn" onclick="undoWire()">↶ Oxirgi simni uzish</button></div>
+<div id="board"><svg id="wires"></svg></div>
+<p class="muted">Ulash: sariq kontaktdan boshqa elementning sariq kontaktiga sudrab olib boring (yoki ikkalasini navbat bilan bosing). Har bir elementni alohida qo‘shib, simlarni o‘zingiz ulang.</p>
+<div class="row"><button class="btn primary" onclick="simulate()">▶ Ishga tushirish</button><button class="btn" onclick="clearBoard()">Tozalash</button><button class="btn" onclick="removeSelected()">Tanlanganni o‘chirish</button><button class="btn" onclick="removeSelectedWires()">Tanlangan element simlarini uzish</button></div>
+<div id="labStatus" class="status">Tayyor. Batareya, rezistor va LED qo‘shib, kontaktlarini ulang.</div>
+<div class="grid2"><div class="card"><div class="muted">Tok</div><div class="metric" id="current">0.00 mA</div></div><div class="card"><div class="muted">Quvvat</div><div class="metric" id="power">0.00 mW</div></div></div>
+<p class="muted">Slayderlar sxemadagi barcha batareya va rezistorlar qiymatini birdaniga o‘zgartiradi. Bitta elementni alohida o‘zgartirish uchun ustiga ikki marta bosing.</p><label>Batareya kuchlanishi: <b id="vLabel">5 V</b></label><input type="range" min="1" max="12" value="5" id="voltage" oninput="syncSlider('battery',this.value,' V')">
+<label>Rezistor qarshiligi: <b id="rLabel">220 Ω</b></label><input type="range" min="100" max="10000" step="10" value="220" id="resistance" oninput="syncSlider('resistor',this.value,' Ω')">
+<p class="muted">Eslatma: bu virtual o‘quv simulyatori. Haqiqiy elektr qurilmasiga ulanmaydi.</p>
+</div></section>
+<section id="radio" class="page">
+<div class="card"><h2>📻 Internet radio</h2><p class="muted">O‘zbekiston radiostansiyalarini internet orqali tinglang. Bu haqiqiy FM tyuner emas: telefon internetidan foydalanadi. FM efirini bevosita qabul qilish uchun mos radio qabul qiluvchi uskuna kerak.</p>
+<label>Radiostansiya</label><select id="stationSelect" style="width:100%"><option>Radiolar yuklanmoqda...</option></select>
+<div class="row"><button class="btn primary" onclick="playStation()">▶ Tinglash</button><button class="btn" onclick="stopStation()">■ To‘xtatish</button><button class="btn" onclick="loadStations()">↻ Yangilash</button></div>
+<audio id="radioAudio" controls preload="none" style="width:100%;margin-top:10px"></audio><div id="radioStatus" class="status">Radio ro‘yxati yuklanmoqda. Tinglash uchun tugmani bosing.</div>
+<h3>O‘zingizning radio oqimingiz</h3><label>Oqim nomi</label><input id="customStationName" placeholder="Masalan, Sevimli radio" style="width:100%"><label>Audio oqim manzili (HTTPS)</label><input id="customStationUrl" placeholder="https://..." style="width:100%"><button class="btn" onclick="addCustomStation()">+ O‘z radiomni qo‘shish</button>
+<div class="status">ℹ️ Ba’zi radiolar internet, hudud yoki format sababli ochilmasligi mumkin. Wi-Fi yoki mobil internet yoqilgan bo‘lsin.</div></div></section>
+<section id="meter" class="page">
+<div class="card"><h2>📟 Raqamli o‘lchov asboblari</h2><div class="grid2">
+<div class="card"><h3>Voltmetr</h3><div class="metric" id="voltRead">0.00 V</div><p class="muted">Kuchlanish</p></div>
+<div class="card"><h3>Ampermetr</h3><div class="metric" id="ampRead">0.00 mA</div><p class="muted">Tok kuchi</p></div>
+<div class="card"><h3>Ommetr</h3><div class="metric" id="ohmRead">220 Ω</div><p class="muted">Qarshilik</p></div>
+<div class="card"><h3>Vattmetr</h3><div class="metric" id="wattRead">0.00 mW</div><p class="muted">Quvvat</p></div></div>
+<h3>🧮 Om qonuni kalkulyatori</h3><label>Kuchlanish (V)</label><input id="calcV" type="number" value="5"><label>Qarshilik (Ω)</label><input id="calcR" type="number" value="220"><button class="btn primary" onclick="calcOhm()">Hisoblash</button><div class="status" id="calcResult">I = U / R</div>
+<h3>〰️ Ossillograf (namunaviy signal)</h3><canvas id="scope" width="600" height="170" style="width:100%;background:#061321;border-radius:12px"></canvas><button class="btn" onclick="drawScope()">Signalni yangilash</button>
+</div></section>
+<section id="learn" class="page">
+<div class="card"><h2>📚 Elektronika darsligi</h2>
+<details open><summary>Batareya</summary><p class="muted">Elektr zanjiriga kuchlanish beradi. Batareyaning musbat (+) va manfiy (−) qutblari bor.</p></details>
+<details><summary>Rezistor</summary><p class="muted">Tokni cheklaydi. O‘lchov birligi — Om (Ω). LEDni ortiqcha tokdan himoya qilish uchun ishlatiladi.</p></details>
+<details><summary>LED va diod</summary><p class="muted">Diod tokni asosan bir yo‘nalishda o‘tkazadi. LED tok o‘tganda yorug‘lik chiqaradi.</p></details>
+<details><summary>Kondensator</summary><p class="muted">Elektr zaryadini vaqtincha to‘playdi. Sig‘imi Farad (F) bilan o‘lchanadi.</p></details>
+<details><summary>Tranzistor</summary><p class="muted">Elektron kalit yoki signalni kuchaytiruvchi element sifatida ishlatiladi.</p></details>
+<details><summary>Om qonuni</summary><p class="muted">I = U / R. Tok kuchi kuchlanishga to‘g‘ri, qarshilikka teskari proporsional.</p></details>
+<details><summary>Ketma-ket va parallel ulash</summary><p class="muted">Ketma-ket ulashda tok bir xil bo‘ladi. Parallel ulashda har bir tarmoqdagi kuchlanish bir xil bo‘ladi.</p></details>
+</div></section>
+<section id="projects" class="page">
+<div class="card"><h2>🏠 Amaliy loyihalar</h2>
+<button class="btn" onclick="projectInfo('Arduino')">🤖 Arduino LED</button><button class="btn" onclick="projectInfo('Smart Home')">🏠 Smart Home</button><button class="btn" onclick="projectInfo('Robot')">🚗 Robot mashina</button><button class="btn" onclick="projectInfo('Generator')">⚡ Generator</button>
+<div id="projectText" class="status">Loyihani tanlang — uning ishlash tamoyili va kerakli qismlarini ko‘rsating.</div>
+<h3>🎨 Rezistor rang kodi (soddalashtirilgan)</h3><div class="row"><select id="band1" onchange="resColor()"><option value="0">Qora 0</option><option value="1">Jigarrang 1</option><option value="2" selected>Qizil 2</option><option value="3">To‘q sariq 3</option><option value="4">Sariq 4</option><option value="5">Yashil 5</option><option value="6">Ko‘k 6</option><option value="7">Binafsha 7</option><option value="8">Kulrang 8</option><option value="9">Oq 9</option></select><select id="band2" onchange="resColor()"><option value="0">Qora 0</option><option value="1">Jigarrang 1</option><option value="2">Qizil 2</option><option value="3" selected>To‘q sariq 3</option><option value="4">Sariq 4</option><option value="5">Yashil 5</option><option value="6">Ko‘k 6</option><option value="7">Binafsha 7</option><option value="8">Kulrang 8</option><option value="9">Oq 9</option></select><select id="mult" onchange="resColor()"><option value="1">×1</option><option value="10">×10</option><option value="100" selected>×100</option><option value="1000">×1000</option><option value="10000">×10000</option><option value="100000">×100000</option><option value="1000000">×1000000</option></select></div><button class="btn primary" onclick="resColor()">Qiymatni topish</button><div class="status" id="resValue">2300 Ω = 2.3 kΩ</div>
+</div></section>
+<section id="physics" class="page">
+<div class="card"><h2>🧑‍🔬 Mashhur fizik olimlar</h2>
+<div class="card"><h3>⚖️ Galileo Galiley (1564–1642)</h3><p class="muted">Harakat va tajribaviy fizika rivojiga katta hissa qo‘shgan. Jismlarning tushishi va harakatini o‘rgangan.</p></div>
+<div class="card"><h3>🍎 Isaak Nyuton (1643–1727)</h3><p class="muted">Klassik mexanika qonunlarini va butun olam tortishish qonunini bayon qilgan.</p></div>
+<div class="card"><h3>⚡ Maykl Faradey (1791–1867)</h3><p class="muted">Elektromagnit induksiya hodisasini kashf etgan, elektr dvigatel va generatorlar rivojiga zamin yaratgan.</p></div>
+<div class="card"><h3>🧲 Jeyms Klerk Maksvell (1831–1879)</h3><p class="muted">Elektr va magnit hodisalarini yagona nazariyada birlashtirgan elektromagnit tenglamalarni ishlab chiqqan.</p></div>
+<div class="card"><h3>💡 Albert Eynshteyn (1879–1955)</h3><p class="muted">Nisbiylik nazariyasi va fotoeffektni tushuntirishga qo‘shgan hissasi bilan mashhur.</p></div>
+<div class="card"><h3>☢️ Mariya Kyuri (1867–1934)</h3><p class="muted">Radioaktivlik bo‘yicha ilmiy tadqiqotlar olib borgan, poloniy va radiyni kashf etishda qatnashgan.</p></div>
+</div>
+<div class="card"><h2>🧮 Fizika kalkulyatori</h2><p class="muted">Kerakli formulani tanlang, qiymatlarni kiriting va hisoblang.</p>
+<label>Hisoblash turi</label><select id="physMode" onchange="physicsFields()"><option value="speed">Tezlik: v = s / t</option><option value="acceleration">Tezlanish: a = (v − v₀) / t</option><option value="force">Kuch: F = m × a</option><option value="density">Zichlik: ρ = m / V</option><option value="work">Ish: A = F × s</option><option value="power">Quvvat: P = A / t</option><option value="voltage">Kuchlanish: U = I × R</option><option value="current">Tok kuchi: I = U / R</option><option value="resistance">Qarshilik: R = U / I</option><option value="energy">Kinetik energiya: E = m × v² / 2</option><option value="potential">Potensial energiya: Eₚ = mgh</option><option value="pressure">Bosim: p = F / S</option><option value="charge">Elektr zaryadi: q = I × t</option><option value="frequency">Chastota: f = 1 / T</option></select>
+<div id="physInputs"></div><button class="btn primary" onclick="physicsCalc()">Hisoblash</button><div class="status" id="physResult">Natija shu yerda chiqadi.</div>
+</div></section>
+<section id="quiz" class="page"><div class="card"><h2>🧠 Mavzu bo‘yicha elektronika testi</h2>
+<label for="topicSearch">Mavzu nomini yozing</label><input id="topicSearch" placeholder="Masalan: Om qonuni, rezistor, kondensator..." oninput="filterQuestions()" />
+<p class="topicHint">Jami <span id="qTotal">30</span> ta savol. Mavzu nomini yozsangiz, shu mavzuga mos savollar saralanadi.</p>
+<div class="row"><button class="btn" onclick="startTopic('Barchasi')">Barcha mavzular</button><button class="btn" onclick="startTopic('Om qonuni')">Om qonuni</button><button class="btn" onclick="startTopic('Rezistor')">Rezistor</button><button class="btn" onclick="startTopic('Kondensator')">Kondensator</button><button class="btn" onclick="startTopic('Diod va LED')">Diod va LED</button><button class="btn" onclick="startTopic('Elektr zanjiri')">Elektr zanjiri</button><button class="btn" onclick="startTopic('O‘lchov asboblari')">O‘lchov asboblari</button></div>
+<div id="quizArea"></div><div class="row"><button class="btn primary" onclick="nextQ()">Keyingi savol</button><button class="btn" onclick="restartQuiz()">Qayta boshlash</button></div><div class="status" id="score">Natija: 0 / 0</div></div></section>
+<footer>ELEKTRONIKA PRO LAB • Ta’limiy virtual simulyator</footer>
+</main>
+<script>
+const names={battery:'Batareya',cell:'Galvanik element',wire:'Sim',resistor:'Rezistor',variable:'O‘zgaruvchan rezistor',led:'LED',switch:'Kalit',capacitor:'Kondensator',inductor:'Induktor',motor:'Motor',diode:'Diod',transistor:'Tranzistor',lamp:'Chiroq',voltmeter:'Voltmetr',ammeter:'Ampermetr',ohmmeter:'Ommetr',antenna:'Antenna',tuning:'Sozlash kondensatori',speaker:'Karnay',ground:'Yerga ulash',amplifier:'Kuchaytirgich'};
+const icons={battery:'🔋',cell:'🔋',wire:'〰️',resistor:'〰️',variable:'🎚️',led:'💡',switch:'⏻',capacitor:'║',inductor:'🌀',motor:'⚙️',diode:'▶',transistor:'🔺',lamp:'🔆',voltmeter:'📟',ammeter:'📟',ohmmeter:'📟',antenna:'📡',tuning:'🎚️',speaker:'🔊',ground:'⏚',amplifier:'📶'};
+let parts=[],wires=[],picked=null,selected=null,id=0,drag=null;
+const board=document.getElementById('board'),svg=document.getElementById('wires');
+function addPart(type,x,y){if(parts.length>=12){msg('Bir sxemada ko‘pi bilan 12 ta element.');return}let defaults={battery:document.getElementById('voltage').value+' V',cell:'1.5 V',resistor:document.getElementById('resistance').value+' Ω',variable:'1 kΩ',capacitor:'100 µF',inductor:'10 mH',voltmeter:'V',ammeter:'A',ohmmeter:'Ω',antenna:'FM / AM',tuning:'10–365 pF',speaker:'8 Ω',ground:'GND',amplifier:'Audio'};
+let p={id:++id,type,x:x??20+(parts.length%3)*112,y:y??18+Math.floor(parts.length/3)*100,closed:false,value:defaults[type]||''};parts.push(p);render()}
+function render(){board.querySelectorAll('.node').forEach(e=>e.remove());parts.forEach(p=>{let el=document.createElement('div');el.className='node'+(selected===p.id?' selected':'');el.style.left=p.x+'px';el.style.top=p.y+'px';el.innerHTML=`<div class="symbol">${icons[p.type]}</div><div class="name">${names[p.type]}${p.type==='switch'?(p.closed?' (YOPIQ)':' (OCHIQ)'):''}</div><div class="value">${p.value||''}</div><div class="termrow"><span class="pinlabel">1</span><span class="term" title="1-kontakt" data-id="${p.id}" data-pin="0"></span><span class="term" title="2-kontakt" data-id="${p.id}" data-pin="1"></span><span class="pinlabel">2</span></div>${p.type==='switch'?`<button type="button" class="switchToggle" style="margin-top:6px;padding:5px 9px;border:1px solid #36d9ff;border-radius:8px;background:#123b55;color:#fff;font-size:11px">${p.closed?'Kalitni ochish':'Kalitni yopish'}</button>`:''}`;el.querySelector('.switchToggle')?.addEventListener('click',e=>{e.stopPropagation();p.closed=!p.closed;render();msg('Kalit holati: '+(p.closed?'YOPIQ — zanjir ulandi':'OCHIQ — zanjir uzildi'));});
+el.addEventListener('dblclick',e=>{if(e.target.classList.contains('term')||e.target.classList.contains('switchToggle'))return;let v=prompt(names[p.type]+' qiymatini kiriting:',p.value||'');if(v!==null){p.value=v.trim();if(p.type==='battery'||p.type==='resistor'){let n=parseVal(p.value);if(n===null)msg('⚠️ Qiymatni son bilan kiriting, masalan: 9 V yoki 4.7 kΩ');}render()}});
+el.addEventListener('click',e=>{if(window.suppressTermClick){window.suppressTermClick=false;e.stopPropagation();return}if(e.target.classList.contains('term')){connect(+e.target.dataset.id,+e.target.dataset.pin,e.target);e.stopPropagation()}else{selected=p.id;if(p.type==='switch'){p.closed=!p.closed;msg('Kalit holati: '+(p.closed?'YOPIQ — zanjir ulangan':'OCHIQ — zanjir uzilgan'));}render()}});el.querySelectorAll('.term').forEach(t=>t.addEventListener('pointerdown',startWireDrag));el.addEventListener('pointerdown',e=>{if(e.target.classList.contains('term'))return;e.preventDefault();let er=el.getBoundingClientRect();drag={p,el,pointerId:e.pointerId,grabX:e.clientX-er.left,grabY:e.clientY-er.top};el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(drag&&drag.p===p&&drag.pointerId===e.pointerId){e.preventDefault();let r=board.getBoundingClientRect();let maxX=Math.max(0,board.clientWidth-el.offsetWidth),maxY=Math.max(0,board.clientHeight-el.offsetHeight);p.x=Math.max(0,Math.min(maxX,e.clientX-r.left-drag.grabX));p.y=Math.max(0,Math.min(maxY,e.clientY-r.top-drag.grabY));el.style.left=p.x+'px';el.style.top=p.y+'px';drawWires()}});el.addEventListener('pointerup',e=>{if(drag&&drag.pointerId===e.pointerId)drag=null});el.addEventListener('pointercancel',()=>drag=null);board.appendChild(el)});drawWires()}
+function addWire(a,ap,b,bp){if(a===b&&ap===bp)return false;if(wires.some(w=>(w.a===a&&w.ap===ap&&w.b===b&&w.bp===bp)||(w.b===a&&w.bp===ap&&w.a===b&&w.ap===bp))){msg('Bu kontaktlar avval ulangan.');return false}wires.push({a,ap,b,bp,color:document.getElementById('wireColor')?.value||'#36d9ff'});render();msg('Sim ulandi! Yana kontaktlarni ulang.');return true}
+function connect(pid,pin,el){if(!picked){picked={pid,pin};el.classList.add('picked');msg('Birinchi kontakt tanlandi. Endi boshqa element kontaktini bosing.');return}if(picked.pid===pid&&picked.pin===pin){picked=null;render();msg('Kontakt tanlovi bekor qilindi.');return}let a=picked;picked=null;if(!addWire(a.pid,a.pin,pid,pin))render()}
+function termPos(pid,pin){let t=board.querySelector(`.term[data-id="${pid}"][data-pin="${pin}"]`);if(!t)return null;let r=t.getBoundingClientRect(),b=board.getBoundingClientRect();return{x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2}}
+let wd=null;
+function termAt(x,y){let t=document.elementFromPoint(x,y);return t&&t.classList&&t.classList.contains('term')?t:null}
+function startWireDrag(e){e.preventDefault();e.stopPropagation();let t=e.currentTarget;try{t.releasePointerCapture(e.pointerId)}catch(_){}let p0=termPos(+t.dataset.id,+t.dataset.pin);if(!p0)return;let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',p0.x);l.setAttribute('y1',p0.y);l.setAttribute('x2',p0.x);l.setAttribute('y2',p0.y);l.setAttribute('stroke',document.getElementById('wireColor')?.value||'#36d9ff');l.setAttribute('stroke-width','4');l.setAttribute('stroke-linecap','round');l.setAttribute('stroke-dasharray','8 6');svg.appendChild(l);t.classList.add('picked');wd={pid:+t.dataset.id,pin:+t.dataset.pin,pointerId:e.pointerId,sx:e.clientX,sy:e.clientY,moved:false,line:l,src:t,hover:null}}
+document.addEventListener('pointermove',e=>{if(!wd||e.pointerId!==wd.pointerId)return;e.preventDefault();if(Math.hypot(e.clientX-wd.sx,e.clientY-wd.sy)>6)wd.moved=true;let b=board.getBoundingClientRect();wd.line.setAttribute('x2',e.clientX-b.left);wd.line.setAttribute('y2',e.clientY-b.top);let h=termAt(e.clientX,e.clientY);if(h===wd.src)h=null;if(wd.hover&&wd.hover!==h)wd.hover.classList.remove('picked');if(h)h.classList.add('picked');wd.hover=h},{passive:false});
+function endWireDrag(e,cancel){if(!wd||e.pointerId!==wd.pointerId)return;let d=wd;wd=null;d.line.remove();d.hover?.classList.remove('picked');if(!d.moved){d.src.classList.remove('picked');return}window.suppressTermClick=true;setTimeout(()=>window.suppressTermClick=false,350);let t=cancel?null:termAt(e.clientX,e.clientY);picked=null;if(t&&!(+t.dataset.id===d.pid&&+t.dataset.pin===d.pin)){if(!addWire(d.pid,d.pin,+t.dataset.id,+t.dataset.pin))render()}else{render();msg('Sim ulanmadi: simni boshqa sariq kontakt ustiga olib borib qo‘yib yuboring.')}}
+document.addEventListener('pointerup',e=>endWireDrag(e,false));document.addEventListener('pointercancel',e=>endWireDrag(e,true));
+function drawWires(){svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${board.clientWidth} ${board.clientHeight}`);wires.forEach(w=>{let a=parts.find(p=>p.id===w.a),b=parts.find(p=>p.id===w.b);if(!a||!b)return;let pa=termPos(w.a,w.ap)||{x:a.x+30+w.ap*38,y:a.y+67},pb=termPos(w.b,w.bp)||{x:b.x+30+w.bp*38,y:b.y+67};let x1=pa.x,y1=pa.y,x2=pb.x,y2=pb.y;let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke',w.color||'#36d9ff');l.setAttribute('stroke-width','4');l.setAttribute('stroke-linecap','round');svg.appendChild(l)})}
+function undoWire(){if(!wires.length){msg('Uziladigan sim yo‘q.');return}wires.pop();render();msg('Oxirgi ulangan sim uzildi.')}
+function removeSelectedWires(){if(selected===null){msg('Avval elementni tanlang.');return}let before=wires.length;wires=wires.filter(w=>w.a!==selected&&w.b!==selected);render();msg((before-wires.length)+' ta sim uzildi.')}
+function msg(t){document.getElementById('labStatus').textContent=t}
+function clearBoard(){parallelMode=false;parts=[];wires=[];selected=null;picked=null;render();msg('Maydon tozalandi.')}
+function removeSelected(){if(selected===null){msg('Avval elementni tanlang.');return}parts=parts.filter(p=>p.id!==selected);wires=wires.filter(w=>w.a!==selected&&w.b!==selected);selected=null;render()}
+function preset(){clearBoard();addPart('battery',15,120);addPart('resistor',145,120);addPart('led',275,120);addPart('switch',145,240);wires=[{a:parts[0].id,ap:1,b:parts[1].id,bp:0},{a:parts[1].id,ap:1,b:parts[2].id,bp:0},{a:parts[2].id,ap:1,b:parts[3].id,bp:0},{a:parts[3].id,ap:1,b:parts[0].id,bp:0}];render();msg('Namunaviy LED zanjiri tayyor. Simulyatsiyani ishga tushiring.')}
+function seriesPreset(){preset();addPart('resistor',275,245);wires.push({a:parts[3].id,ap:1,b:parts[4].id,bp:0});render();msg('Ketma-ket ulash namunasi yaratildi.')}
+function parallelPreset(){clearBoard();addPart('battery',20,145);addPart('resistor',170,65);addPart('lamp',300,65);addPart('resistor',170,235);addPart('lamp',300,235);wires=[{a:parts[0].id,ap:1,b:parts[1].id,bp:0},{a:parts[1].id,ap:1,b:parts[2].id,bp:0},{a:parts[2].id,ap:1,b:parts[4].id,bp:1},{a:parts[4].id,ap:0,b:parts[3].id,bp:1},{a:parts[3].id,ap:0,b:parts[0].id,bp:0}];parallelMode=true;render();msg('Parallel ulash namunasi yaratildi. Rezistorlar parallel hisoblanadi.')}
+let parallelMode=false;
+function parseVal(t){let m=String(t||'').replace(',','.').match(/(-?\d+(?:\.\d+)?)\s*([kKmM]?)/);if(!m)return null;let n=parseFloat(m[1]),k=m[2];if(k==='k'||k==='K')n*=1e3;else if(k==='M')n*=1e6;else if(k==='m')n/=1e3;return Number.isFinite(n)?n:null}
+function fmtOhm(r){return r>=1e6?+(r/1e6).toFixed(2)+' MΩ':r>=1e3?+(r/1e3).toFixed(2)+' kΩ':+r.toFixed(2)+' Ω'}
+function syncSlider(type,val,unit){document.getElementById(type==='battery'?'vLabel':'rLabel').textContent=val+unit;let n=0;parts.forEach(p=>{if(p.type===type){p.value=val+unit;n++}});if(n){render();simulate(true)}}
+function simulate(quiet){let types=parts.map(p=>p.type),connected=wires.length>=3,hasBattery=types.some(t=>['battery','cell'].includes(t)),hasLoad=types.some(t=>['led','lamp','motor'].includes(t)),hasR=types.some(t=>['resistor','variable'].includes(t));let sw=parts.find(p=>p.type==='switch');
+let src=parts.filter(p=>['battery','cell'].includes(p.type)),res=parts.filter(p=>['resistor','variable'].includes(p.type));
+let U=src.reduce((a,p)=>a+(parseVal(p.value)??0),0);let rv=res.map(p=>parseVal(p.value)??0);
+let R=parallelMode&&rv.length>1?(rv.every(r=>r>0)?1/rv.reduce((a,r)=>a+1/r,0):0):rv.reduce((a,r)=>a+r,0);
+let ok=connected&&hasBattery&&hasLoad&&hasR&&(!sw||sw.closed);let short=ok&&R<=0;if(short)ok=false;
+let I=ok?U/R:0,P=I*I*R;
+document.getElementById('current').textContent=(I*1000).toFixed(2)+' mA';document.getElementById('power').textContent=(P*1000).toFixed(2)+' mW';document.getElementById('voltRead').textContent=(ok?U:0).toFixed(2)+' V';document.getElementById('ampRead').textContent=(I*1000).toFixed(2)+' mA';document.getElementById('ohmRead').textContent=fmtOhm(R);document.getElementById('wattRead').textContent=(P*1000).toFixed(2)+' mW';
+let warnLed=ok&&types.includes('led')&&I>0.03;
+if(!quiet||ok)msg(short?'⚠️ Umumiy qarshilik 0 Ω — bu qisqa tutashuv! Rezistor qiymatini tekshiring.':ok?`✅ Zanjir ishlayapti: U = ${+U.toFixed(2)} V, R = ${fmtOhm(R)}${parallelMode&&rv.length>1?' (parallel)':''}, I = ${(I*1000).toFixed(2)} mA.`+(warnLed?' ⚠️ LED uchun tok juda katta (30 mA dan ortiq) — rezistorni kattalashtiring!':' LED/lampa yonmoqda!'):'⚠️ Zanjir to‘liq emas yoki kalit ochiq. Batareya + rezistor + yuklama, simlar va kalit bo‘lsa uni yoping.');
+let nodes=board.querySelectorAll('.node');parts.forEach((p,k)=>{let el=nodes[k];if(el&&['led','lamp','motor'].includes(p.type))el.classList.toggle('glow',ok)})}
+function calcOhm(){let u=+calcV.value,r=+calcR.value;calcResult.textContent=r>0?`I = U / R = ${u} / ${r} = ${(u/r*1000).toFixed(2)} mA,  P = U × I = ${(u*u/r*1000).toFixed(2)} mW`:'Qarshilik 0 dan katta bo‘lishi kerak.'}
+function resColor(){let r=(+band1.value*10 + +band2.value)*+mult.value;resValue.textContent=r>=1000?r+' Ω = '+fmtOhm(r):r+' Ω'}
+function projectInfo(n){let t={Arduino:'Arduino LED: Arduino plata, LED va tok cheklovchi rezistor yordamida chiroqni boshqarish loyihasi.', 'Smart Home':'Smart Home: sensorlar va boshqaruv platasi yordamida xona chirog‘i yoki qurilmalarni avtomatik boshqarish g‘oyasi.','Robot':'Robot mashina: boshqaruv plata, motor drayveri, g‘ildirak motorlari va sensorlardan tashkil topadi.','Generator':'Generator: mexanik energiyani elektr energiyasiga aylantirish tamoyilini o‘rganish loyihasi.'};projectText.textContent=t[n]}
+const questions=[
+['Om qonuni','Om qonuni nimani ifodalaydi?',['Tok, kuchlanish va qarshilik bog‘lanishini','Massa va tezlikni','Issiqlik miqdorini'],0],
+['Om qonuni','Tok kuchi qanday topiladi?',['I=U/R','I=U×R','I=R/U'],0],
+['Om qonuni','Kuchlanishning o‘lchov birligi qaysi?',['Amper','Volt','Om'],1],
+['Om qonuni','Qarshilikning o‘lchov birligi qaysi?',['Om','Vatt','Kulon'],0],
+['Om qonuni','U=12 V, R=4 Ω bo‘lsa, tok qancha?',['3 A','4 A','48 A'],0],
+['Rezistor','Rezistorning asosiy vazifasi nima?',['Tokni cheklash','Zaryad ishlab chiqarish','Tokni yorug‘likka aylantirish'],0],
+['Rezistor','Qarshilik qaysi harf bilan belgilanadi?',['U','R','I'],1],
+['Rezistor','Rezistor qiymati qaysi birlikda o‘lchanadi?',['Farad','Om','Genri'],1],
+['Rezistor','Ketma-ket ulangan rezistorlarning umumiy qarshiligi qanday topiladi?',['Yig‘indisi olinadi','Ko‘paytiriladi','Eng kichigi olinadi'],0],
+['Rezistor','O‘zgaruvchan rezistor nimani o‘zgartiradi?',['Qarshilik qiymatini','Batareya qutbini','Chastotani doimiy qiladi'],0],
+['Kondensator','Kondensator nima to‘playdi?',['Elektr zaryadini','Mexanik energiyani','Yorug‘likni'],0],
+['Kondensator','Sig‘imning o‘lchov birligi qaysi?',['Farad','Amper','Volt'],0],
+['Kondensator','Kondensator qaysi ikki asosiy qismdan tuzilgan?',['Ikki plastina va dielektrik','G‘altak va o‘q','Magnit va sim'],0],
+['Kondensator','Kondensator sxemada ko‘pincha qanday belgi bilan ifodalanadi?',['Ikki parallel plastina','Uchburchak','Doira ichidagi x'],0],
+['Kondensator','Kondensator zaryadni qanday saqlaydi?',['Elektr maydonida','Faqat magnit maydonida','Kimyoviy yonishda'],0],
+['Diod va LED','Diod tokni asosan qanday o‘tkazadi?',['Bir yo‘nalishda','Har ikki yo‘nalishda bir xil','Umuman o‘tkazmaydi'],0],
+['Diod va LED','LED nimaning qisqartmasi?',['Yorug‘lik chiqaruvchi diod','Katta elektr dvigatel','O‘zgaruvchan rezistor'],0],
+['Diod va LED','LED qachon yorug‘lik chiqaradi?',['Tok to‘g‘ri yo‘nalishda o‘tganda','Zanjir uzilganda','Qarshilik cheksiz bo‘lganda'],0],
+['Diod va LED','LEDni ortiqcha tokdan himoya qilish uchun nima ishlatiladi?',['Rezistor','Induktor','Kalit'],0],
+['Diod va LED','Diodning vazifasi nima?',['Tok yo‘nalishini bir tomonga cheklash','Kuchlanishni doim oshirish','Zaryadni uzoq saqlash'],0],
+['Elektr zanjiri','Elektr zanjirida energiya manbai nima bo‘lishi mumkin?',['Batareya','Voltmetr','Kalit'],0],
+['Elektr zanjiri','Kalit ochiq bo‘lsa nima sodir bo‘ladi?',['Zanjir uziladi','Tok ortadi','Qarshilik nol bo‘ladi'],0],
+['Elektr zanjiri','Ketma-ket zanjirda tok kuchi qanday bo‘ladi?',['Barcha qismlarda bir xil','Har joyda nol','Faqat birinchi elementda bor'],0],
+['Elektr zanjiri','Parallel tarmoqlarda kuchlanish qanday bo‘ladi?',['Tarmoqlarda bir xil','Har doim turlicha','Faqat bittasida mavjud'],0],
+['Elektr zanjiri','Simning vazifasi nima?',['Elementlarni elektr jihatdan ulash','Tokni o‘lchash','Zaryadni yig‘ish'],0],
+['O‘lchov asboblari','Voltmetr nimani o‘lchaydi?',['Kuchlanishni','Tok kuchini','Qarshilikni'],0],
+['O‘lchov asboblari','Ampermetr nimani o‘lchaydi?',['Tok kuchini','Kuchlanishni','Quvvatni'],0],
+['O‘lchov asboblari','Ommetr nimani o‘lchaydi?',['Qarshilikni','Haroratni','Zaryadni'],0],
+['O‘lchov asboblari','Ampermetr zanjirga odatda qanday ulanadi?',['Ketma-ket','Parallel','Ulanmaydi'],0],
+['O‘lchov asboblari','Voltmetr zanjirga odatda qanday ulanadi?',['Parallel','Ketma-ket','Faqat batareyaga ketma-ket'],0]
+];
+let activeQuestions=questions.slice(),qi=0,scoreN=0,answered=false;
+function filterQuestions(){let term=document.getElementById('topicSearch').value.trim().toLowerCase();activeQuestions=questions.filter(q=>(q[0]+' '+q[1]).toLowerCase().includes(term));qi=0;scoreN=0;showQ()}
+function startTopic(topic){document.getElementById('topicSearch').value=topic==='Barchasi'?'':topic;filterQuestions()}
+function showQ(){if(!activeQuestions.length){quizArea.innerHTML='<p class="bad">Bu mavzu bo‘yicha test topilmadi. Boshqa mavzu nomini yozing.</p>';score.textContent='Natija: 0 / 0';return}let q=activeQuestions[qi];quizArea.innerHTML=`<p class="muted">${q[0]}</p><p><b>${qi+1}/${activeQuestions.length}. ${q[1]}</b></p>`+q[2].map((a,i)=>`<button class="btn quizopt" onclick="answer(${i})">${'ABC'[i]}. ${a}</button>`).join('');score.textContent=`Natija: ${scoreN} / ${activeQuestions.length}`;answered=false}
+function answer(i){if(answered)return;answered=true;let q=activeQuestions[qi];if(i===q[3]){scoreN++;quizArea.innerHTML+=`<p class="good">To‘g‘ri javob! ✓</p>`}else quizArea.innerHTML+=`<p class="bad">Noto‘g‘ri. To‘g‘ri javob: ${q[2][q[3]]}</p>`;score.textContent=`Natija: ${scoreN} / ${activeQuestions.length}`}
+function nextQ(){if(qi>=activeQuestions.length-1&&!quizArea.querySelector('.quizopt')){restartQuiz();return}if(!answered){if(!quizArea.querySelector('.needAns'))quizArea.innerHTML+='<p class="bad needAns">Avval javobni tanlang.</p>';return}if(qi<activeQuestions.length-1){qi++;showQ()}else{quizArea.innerHTML=`<h3>Test tugadi!</h3><div class="metric">${scoreN}/${activeQuestions.length}</div><p>Natija: ${Math.round(scoreN/activeQuestions.length*100)}%</p><p class="muted">Qayta ishlash uchun “Qayta boshlash” tugmasini bosing.</p>`;answered=false}}
+function restartQuiz(){qi=0;scoreN=0;showQ()}
+const physDefs={
+speed:{formula:'v = s / t',unit:'m/s',fields:[['Masofa s','s','m'],['Vaqt t','t','s']],calc:v=>v[1]===0?null:v[0]/v[1]},
+acceleration:{formula:'a = (v − v₀) / t',unit:'m/s²',fields:[['Oxirgi tezlik v','v','m/s'],['Boshlang‘ich tezlik v₀','v0','m/s'],['Vaqt t','t','s']],calc:v=>v[2]===0?null:(v[0]-v[1])/v[2]},
+force:{formula:'F = m × a',unit:'N',fields:[['Massa m','m','kg'],['Tezlanish a','a','m/s²']],calc:v=>v[0]*v[1]},
+density:{formula:'ρ = m / V',unit:'kg/m³',fields:[['Massa m','m','kg'],['Hajm V','V','m³']],calc:v=>v[1]===0?null:v[0]/v[1]},
+work:{formula:'A = F × s',unit:'J',fields:[['Kuch F','F','N'],['Masofa s','s','m']],calc:v=>v[0]*v[1]},
+power:{formula:'P = A / t',unit:'W',fields:[['Ish A','A','J'],['Vaqt t','t','s']],calc:v=>v[1]===0?null:v[0]/v[1]},
+voltage:{formula:'U = I × R',unit:'V',fields:[['Tok I','I','A'],['Qarshilik R','R','Ω']],calc:v=>v[0]*v[1]},
+current:{formula:'I = U / R',unit:'A',fields:[['Kuchlanish U','U','V'],['Qarshilik R','R','Ω']],calc:v=>v[1]===0?null:v[0]/v[1]},
+resistance:{formula:'R = U / I',unit:'Ω',fields:[['Kuchlanish U','U','V'],['Tok I','I','A']],calc:v=>v[1]===0?null:v[0]/v[1]},
+energy:{formula:'E = m × v² / 2',unit:'J',fields:[['Massa m','m','kg'],['Tezlik v','v','m/s']],calc:v=>v[0]*v[1]*v[1]/2},
+potential:{formula:'Eₚ = m × g × h',unit:'J',fields:[['Massa m','m','kg'],['Balandlik h','h','m'],['Erkin tushish tezlanishi g','g','m/s²']],defaults:[null,null,9.81],calc:v=>v[0]*v[1]*v[2]},
+pressure:{formula:'p = F / S',unit:'Pa',fields:[['Kuch F','F','N'],['Yuza S','S','m²']],calc:v=>v[1]===0?null:v[0]/v[1]},
+charge:{formula:'q = I × t',unit:'C',fields:[['Tok I','I','A'],['Vaqt t','t','s']],calc:v=>v[0]*v[1]},
+frequency:{formula:'f = 1 / T',unit:'Hz',fields:[['Davr T','T','s']],calc:v=>v[0]===0?null:1/v[0]}
+};
+function physicsFields(){let d=physDefs[physMode.value];physInputs.innerHTML=d.fields.map(([label,key,unit],i)=>`<label>${label} (${unit})</label><input type="number" step="any" id="pv_${key}" placeholder="Qiymat kiriting" ${d.defaults&&d.defaults[i]!=null?'value="'+d.defaults[i]+'"':''}>`).join('');physResult.textContent='Formula: '+d.formula}
+function physicsCalc(){let d=physDefs[physMode.value],v=d.fields.map((f,i)=>{let el=document.getElementById('pv_'+f[1]);return el.value.trim()===''&&d.defaults&&d.defaults[i]!=null?d.defaults[i]:Number(el.value)});if(v.some((x,i)=>!Number.isFinite(x)||(document.getElementById('pv_'+d.fields[i][1]).value.trim()===''&&!(d.defaults&&d.defaults[i]!=null)))){physResult.textContent='Iltimos, barcha qiymatlarni kiriting.';return}let result=d.calc(v);if(result===null||!Number.isFinite(result)){physResult.textContent='Nolga bo‘lish mumkin emas. Qiymatlarni tekshiring.';return}physResult.textContent=`${d.formula} = ${result.toLocaleString('uz-UZ',{maximumFractionDigits:6})} ${d.unit}\nHisoblash muvaffaqiyatli bajarildi.`}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');if(b.dataset.page==='meter')drawScope()});
+function drawScope(){let c=document.getElementById('scope'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#24415d';ctx.lineWidth=1;for(let x=0;x<c.width;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}for(let y=0;y<c.height;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}ctx.strokeStyle='#36d9ff';ctx.lineWidth=3;ctx.beginPath();for(let x=0;x<c.width;x++){let y=85-Math.sin(x/25)*48;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
+
+let radioStations=[];
+async function loadStations(){const sel=document.getElementById('stationSelect'),status=document.getElementById('radioStatus');sel.innerHTML='<option>Yuklanmoqda...</option>';status.textContent='O‘zbekiston radiolari qidirilmoqda...';try{let res=await fetch('https://de1.api.radio-browser.info/json/stations/bycountry/Uzbekistan?hidebroken=true&limit=40&order=clickcount&reverse=true');if(!res.ok)throw new Error('Server javob bermadi');let data=await res.json();radioStations=data.filter(x=>x.url_resolved&&/^https?:/i.test(x.url_resolved));sel.innerHTML='';radioStations.forEach((st,i)=>{let o=document.createElement('option');o.value=String(i);o.textContent=st.name+(st.language?' • '+st.language:'');sel.appendChild(o)});if(!radioStations.length)throw new Error('Hozircha radio topilmadi');status.textContent=radioStations.length+' ta radio topildi. Tinglash tugmasini bosing.'}catch(e){sel.innerHTML='<option value="">Ro‘yxatni yuklab bo‘lmadi</option>';status.textContent='Radio ro‘yxatini yuklab bo‘lmadi. Internetni tekshiring yoki o‘zingizning HTTPS audio oqimingizni kiriting.'}}
+function playStation(){let v=document.getElementById('stationSelect').value,st=radioStations[Number(v)];if(!st){document.getElementById('radioStatus').textContent='Avval radio ro‘yxatini yuklang yoki o‘z radio manzilingizni kiriting.';return}let a=document.getElementById('radioAudio');a.src=st.url_resolved;a.play().then(()=>document.getElementById('radioStatus').textContent='Hozir tinglanmoqda: '+st.name).catch(()=>document.getElementById('radioStatus').textContent='Bu stansiya brauzerda ochilmadi. Boshqa stansiyani tanlang.')}
+function stopStation(){let a=document.getElementById('radioAudio');a.pause();a.removeAttribute('src');a.load();document.getElementById('radioStatus').textContent='Radio to‘xtatildi.'}
+function addCustomStation(){let n=document.getElementById('customStationName').value.trim()||'Mening radiom',u=document.getElementById('customStationUrl').value.trim();if(!/^https:\/\//i.test(u)){document.getElementById('radioStatus').textContent='Xavfsiz HTTPS audio manzilini kiriting.';return}radioStations.push({name:n,url_resolved:u});let sel=document.getElementById('stationSelect'),o=document.createElement('option');o.value=String(radioStations.length-1);o.textContent=n+' • qo‘shilgan';sel.appendChild(o);sel.value=String(radioStations.length-1);document.getElementById('radioStatus').textContent='Radio ro‘yxatga qo‘shildi. Tinglash tugmasini bosing.'}
+
+document.getElementById('qTotal').textContent=questions.length;showQ();physicsFields();preset();drawScope();loadStations();window.addEventListener('resize',drawWires);
+</script></body></html>

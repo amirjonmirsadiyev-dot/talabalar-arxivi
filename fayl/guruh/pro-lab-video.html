@@ -1,0 +1,106 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elektronika Pro Lab — Video (ovozsiz)</title>
+<style>
+:root{--bg:#07111f;--p:#101f33;--t:#eaf4ff;--m:#9bb0c8;--c:#36d9ff;--g:#45e0a0;--o:#ffbd59;--r:#ff647c;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#030a14;color:var(--t);font:16px system-ui,Arial}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) 8px env(safe-area-inset-bottom,0)}
+#stage{position:relative;width:min(100%,calc((100vh - 80px)*16/9));aspect-ratio:16/9;background:radial-gradient(circle at 15% 0,#14395a,transparent 40%),radial-gradient(circle at 90% 100%,#0b3a45,transparent 40%),var(--bg);border:1px solid #24415d;border-radius:14px;overflow:hidden;container-type:inline-size}
+.sc{position:absolute;inset:0;padding:5cqw 6cqw 9cqw;display:none;flex-direction:column;justify-content:center}
+.sc.on{display:flex}.sc.on>*{animation:in .7s both}.sc.on>*:nth-child(2){animation-delay:.25s}.sc.on>*:nth-child(3){animation-delay:.5s}.sc.on>*:nth-child(4){animation-delay:.75s}
+@keyframes in{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+.tag{color:var(--c);font-size:1.6cqw;letter-spacing:.3cqw;font-weight:700;margin-bottom:1cqw}
+h1{font-size:6.4cqw;letter-spacing:.2cqw;line-height:1.05}h2{font-size:4cqw;margin-bottom:1.6cqw;line-height:1.1}
+.sub{color:var(--m);font-size:2.2cqw;margin-top:1.6cqw;line-height:1.4}
+.grid{display:grid;gap:1.2cqw;grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.cd{background:linear-gradient(145deg,#12243a,#0d1b2c);border:1px solid #29445f;border-radius:1.4cqw;padding:1.4cqw;font-size:1.8cqw;line-height:1.35;color:var(--m)}
+.cd b{display:block;color:var(--t);font-size:2.1cqw;margin-bottom:.3cqw}.cd i{font-style:normal;font-size:3cqw;display:block;margin-bottom:.3cqw}
+.big{font-size:3.6cqw;font-weight:800;color:var(--g)}
+.row{display:flex;gap:3cqw;align-items:center}.row>*{flex:1}
+svg{width:100%;height:auto;max-height:28cqw}
+.flow{stroke-dasharray:6 8;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.led{animation:gl 1.2s ease-in-out infinite}@keyframes gl{50%{opacity:.45}}
+.wave{stroke-dasharray:900;animation:dr 3s linear infinite}@keyframes dr{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.08)}}
+.code{font:700 4.4cqw ui-monospace,monospace;color:var(--c);text-align:center;margin:1.5cqw 0}
+.cap{position:absolute;left:4cqw;right:4cqw;bottom:2.2cqw;text-align:center;background:#000a;padding:.8cqw 1.6cqw;border-radius:1cqw;font-size:1.9cqw;line-height:1.3;backdrop-filter:blur(4px);min-height:3.4cqw}
+#bar{position:absolute;left:0;bottom:0;height:.7cqw;background:linear-gradient(90deg,var(--c),var(--g));width:0}
+#ctl{flex-wrap:wrap;width:min(100%,calc((100vh - 80px)*16/9));display:flex;gap:10px;align-items:center;padding:10px 2px;font-size:14px;color:var(--m)}
+#ctl button{background:#142943;border:1px solid #31516d;color:var(--t);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+#ctl select{background:#142943;color:var(--t);border:1px solid #31516d;border-radius:10px;padding:8px;max-width:170px}#ctl label{background:#142943;border:1px solid #31516d;border-radius:10px;padding:8px 12px;font-weight:700;color:var(--t);cursor:pointer}#ctl input[type=range]{flex:1;accent-color:#36d9ff}
+.au{display:flex;gap:1.4cqw;margin-top:2cqw;flex-wrap:wrap}.au span{background:#0d2a40;border:1px solid #39d8ff;border-radius:99px;padding:.8cqw 1.8cqw;font-size:2cqw;font-weight:700}.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;margin-right:.6cqw}
+</style></head><body>
+<div id="stage">
+
+<div class="sc"><div class="tag">VIRTUAL SIMULYATOR</div><h1>⚡ ELEKTRONIKA<br>PRO LAB</h1><div class="sub">Interaktiv elektronika laboratoriyasi — to‘liq o‘zbek tilida.<br>Sxema yig‘ing, o‘lchang, o‘rganing va bilimingizni sinang.</div>
+<div class="tag" style="margin:2cqw 0 0">LOYIHA MUALLIFLARI</div><div class="au"><span>👨‍💻 Javohir Gʻafurov</span><span>👨‍💻 Sanaqulov Dustmurod</span><span>👨‍💻 Baxodirov Miranshoh</span></div><svg viewBox="0 0 600 40" style="margin-top:1.5cqw"><path class="wave" d="M0 30 Q 37 0 75 30 T 150 30 T 225 30 T 300 30 T 375 30 T 450 30 T 525 30 T 600 30" fill="none" stroke="#36d9ff" stroke-width="3"/></svg></div>
+
+<div class="sc"><div class="tag">LOYIHA MAQSADI</div><h2>Nima uchun yaratildi?</h2>
+<div class="grid g3"><div class="cd"><i>🎯</i><b>Maqsad</b>Elektronikani o‘rganishni oson, qiziqarli va hamma uchun ochiq qilish.</div><div class="cd"><i>⚠️</i><b>Muammo</b>Haqiqiy detallar qimmat, noto‘g‘ri ulash esa ularni buzishi yoki xavf tug‘dirishi mumkin.</div><div class="cd"><i>✅</i><b>Yechim</b>Xavfsiz virtual laboratoriya: xohlagancha sinab ko‘rish, xato qilish va o‘rganish mumkin.</div></div>
+<div class="sub">Nazariya, amaliyot va test bitta joyda — o‘quvchi va talabalar uchun mo‘ljallangan.</div></div>
+<div class="sc"><div class="tag">TEXNOLOGIYA</div><h2>Qanday yaratilgan?</h2>
+<div class="grid g3"><div class="cd"><i>🌐</i><b>HTML · CSS · JavaScript</b>Hech qanday qo‘shimcha dastur o‘rnatish shart emas — brauzerning o‘zida ishlaydi.</div><div class="cd"><i>📱</i><b>Mobilga moslangan</b>Telefon ekranida sudrash va bosish bilan qulay boshqariladi.</div><div class="cd"><i>🧮</i><b>Hisoblash mexanizmi</b>Tok, quvvat va qarshilik Om qonuni asosida real vaqtda hisoblanadi.</div></div>
+<div class="sub">Bitta fayl, tez ochiladi, har qanday qurilmada ishlaydi.</div></div>
+<div class="sc"><div class="tag">LOYIHA HAQIDA</div><h2>Bitta ilovada 7 ta bo‘lim</h2>
+<div class="grid"><div class="cd"><i>🔧</i><b>Laboratoriya</b>Sxema yig‘ish</div><div class="cd"><i>📻</i><b>Radio</b>Internet radio</div><div class="cd"><i>📟</i><b>Asboblar</b>O‘lchash, kalkulyator</div><div class="cd"><i>📚</i><b>Darslik</b>Asosiy nazariya</div><div class="cd"><i>🏠</i><b>Loyihalar</b>Amaliy g‘oyalar</div><div class="cd"><i>🧑‍🔬</i><b>Fizika</b>Olimlar, formulalar</div><div class="cd"><i>🧠</i><b>Test</b>30 ta savol</div><div class="cd"><i>📱</i><b>Mobil</b>Telefonga moslangan</div></div>
+<div class="sub">Bitta HTML fayl — internetsiz ham ishlaydi (radio bundan mustasno).</div></div>
+
+<div class="sc"><div class="tag">1 · LABORATORIYA</div><h2>Sxema yig‘ish maydoni</h2>
+<div class="grid g3"><div class="cd"><b>23 ta element</b>Batareya, galvanik element, sim, rezistor, o‘zgaruvchan rezistor, LED, kalit, kondensator, induktor, motor, diod, tranzistor, chiroq, antenna, karnay, yerga ulash, kuchaytirgich…</div><div class="cd"><b>3 ta o‘lchov asbobi</b>Voltmetr, ampermetr, ommetr — to‘g‘ridan-to‘g‘ri sxemaga qo‘shiladi.</div><div class="cd"><b>Qulay boshqaruv</b>Sariq kontaktlarni bosib yoki sudrab sim ulaysiz. Elementni sudrab ko‘chirasiz, ikki marta bosib qiymatini o‘zgartirasiz.</div></div>
+<div class="sub">Sim rangini tanlash, oxirgi simni uzish va tanlangan elementni o‘chirish mumkin.</div></div>
+
+<div class="sc"><div class="tag">1 · LABORATORIYA</div><h2>Zanjir ishlayapti</h2>
+<div class="row"><svg viewBox="0 0 400 220"><g fill="none" stroke-width="4"><path d="M60 40H340V180H60Z" stroke="#4b7899"/><path class="flow" d="M60 40H340V180H60Z" stroke="#45e0a0"/></g>
+<rect x="30" y="85" width="60" height="50" rx="8" fill="#132c45" stroke="#4b7899"/><text x="60" y="118" fill="#eaf4ff" text-anchor="middle" font-size="22">🔋</text>
+<rect x="150" y="15" width="90" height="50" rx="8" fill="#132c45" stroke="#4b7899"/><text x="195" y="48" fill="#ffbd59" text-anchor="middle" font-size="18">220 Ω</text>
+<circle class="led" cx="340" cy="110" r="30" fill="#ffe66d"/><text x="340" y="118" text-anchor="middle" font-size="26">💡</text>
+<rect x="150" y="155" width="90" height="50" rx="8" fill="#132c45" stroke="#4b7899"/><text x="195" y="188" fill="#eaf4ff" text-anchor="middle" font-size="18">⏻ kalit</text></svg>
+<div><div class="cd" style="margin-bottom:1cqw"><b>Namunaviy sxemalar</b>LED zanjiri, ketma-ket va parallel ulash — bir tugma bilan tayyor.</div><div class="cd"><b>Hisob-kitob</b>Tok (mA) va quvvat (mW) real vaqtda; slayderlar kuchlanish (5 V) va qarshilik (220 Ω) ni o‘zgartiradi.</div></div></div></div>
+
+<div class="sc"><div class="tag">2 · RADIO</div><h2>📻 Internet radio</h2>
+<div class="row"><div class="cd"><b>O‘zbekiston stansiyalari</b>Ro‘yxatdan tanlab, “Tinglash” tugmasini bosasiz. To‘xtatish va yangilash ham bor.</div><div class="cd"><b>O‘z radiongiz</b>Oqim nomi va HTTPS manzilini kiritib, o‘zingizning radiongizni qo‘shasiz.</div></div>
+<div class="sub">Eslatma: bu haqiqiy FM tyuner emas — telefon interneti ishlatiladi.</div></div>
+
+<div class="sc"><div class="tag">3 · ASBOBLAR</div><h2>Raqamli o‘lchov asboblari</h2>
+<div class="grid"><div class="cd"><div class="big">0.00 V</div><b>Voltmetr</b>Kuchlanish</div><div class="cd"><div class="big">0.00 mA</div><b>Ampermetr</b>Tok kuchi</div><div class="cd"><div class="big">220 Ω</div><b>Ommetr</b>Qarshilik</div><div class="cd"><div class="big">0.00 mW</div><b>Vattmetr</b>Quvvat</div></div>
+<div class="row" style="margin-top:1.4cqw"><div class="cd"><b>🧮 Om qonuni kalkulyatori</b><div class="code" style="font-size:3cqw;margin:.6cqw 0">I = U / R</div>Kuchlanish va qarshilikni kiriting — tok kuchi chiqadi.</div><div class="cd"><b>〰️ Ossillograf</b><svg viewBox="0 0 300 50"><path class="wave" d="M0 25 Q 19 0 37 25 T 75 25 T 112 25 T 150 25 T 187 25 T 225 25 T 262 25 T 300 25" fill="none" stroke="#45e0a0" stroke-width="3"/></svg></div></div></div>
+
+<div class="sc"><div class="tag">4 · DARSLIK</div><h2>Elektronika darsligi</h2>
+<div class="grid g3"><div class="cd"><b>🔋 Batareya</b>Zanjirga kuchlanish beradi; (+) va (−) qutblari bor.</div><div class="cd"><b>〰️ Rezistor</b>Tokni cheklaydi, birligi Om (Ω); LEDni himoya qiladi.</div><div class="cd"><b>💡 LED va diod</b>Tokni asosan bir yo‘nalishda o‘tkazadi; LED yorug‘lik chiqaradi.</div><div class="cd"><b>║ Kondensator</b>Zaryadni vaqtincha to‘playdi; birligi Farad (F).</div><div class="cd"><b>🔺 Tranzistor</b>Elektron kalit yoki signal kuchaytirgichi.</div><div class="cd"><b>🔗 Ulash turlari</b>Ketma-ket: tok bir xil. Parallel: kuchlanish bir xil.</div></div></div>
+
+<div class="sc"><div class="tag">5 · LOYIHALAR</div><h2>Amaliy loyihalar</h2>
+<div class="grid"><div class="cd"><i>🤖</i><b>Arduino LED</b>Plata, LED va rezistor bilan chiroqni boshqarish.</div><div class="cd"><i>🏠</i><b>Smart Home</b>Sensorlar bilan chiroq va qurilmalarni avtomatlashtirish.</div><div class="cd"><i>🚗</i><b>Robot mashina</b>Plata, motor drayveri, g‘ildirak motorlari, sensorlar.</div><div class="cd"><i>⚡</i><b>Generator</b>Mexanik energiya → elektr energiyasi.</div></div>
+<div class="cd" style="margin-top:1.2cqw"><b>🎨 Rezistor rang kodi</b>Ranglarni tanlang (qora 0 … oq 9, ko‘paytirgich ×1 … ×1 000 000) — qiymat avtomatik chiqadi, masalan 2300 Ω = 2.3 kΩ.</div></div>
+
+<div class="sc"><div class="tag">6 · FIZIKA</div><h2>Olimlar va kalkulyator</h2>
+<div class="grid g3"><div class="cd"><b>⚖️ Galileo</b>Harakat va tajribaviy fizika.</div><div class="cd"><b>🍎 Nyuton</b>Mexanika va butun olam tortishish qonuni.</div><div class="cd"><b>⚡ Faradey</b>Elektromagnit induksiya.</div><div class="cd"><b>🧲 Maksvell</b>Elektromagnit tenglamalar.</div><div class="cd"><b>💡 Eynshteyn</b>Nisbiylik va fotoeffekt.</div><div class="cd"><b>☢️ Mariya Kyuri</b>Radioaktivlik, poloniy va radiy.</div></div>
+<div class="sub">14 ta formula: tezlik, tezlanish, kuch, zichlik, ish, quvvat, U = I·R, kinetik va potensial energiya, bosim, zaryad, chastota…</div></div>
+
+<div class="sc" style="align-items:center;text-align:center"><div class="tag">LOYIHA MUALLIFLARI</div><h1 class="pulse" style="font-size:5cqw">⚡ ELEKTRONIKA PRO LAB</h1><div class="au" style="justify-content:center"><span>👨‍💻 Javohir Gʻafurov</span><span>👨‍💻 Sanaqulov Dustmurod</span><span>👨‍💻 Baxodirov Miranshoh</span></div><div class="sub">Yig‘ing · O‘lchang · O‘rganing<br>Ta’limiy virtual simulyator — haqiqiy elektr qurilmasiga ulanmaydi.</div></div>
+<div class="cap" id="cap"></div><div id="bar"></div></div>
+<div id="ctl"><button id="pb">▶ Boshlash</button><input id="sk" type="range" min="0" max="228" step="1" value="0"><span id="tm">0:00 / 3:48</span><button id="fs">⛶</button></div>
+<script>
+const D=[16,18,18,18,26,26,16,22,16,18,20,14],C=[
+"Elektronika Pro Lab — interaktiv elektronika laboratoriyasi. Loyiha mualliflari: Javohir Gʻafurov, Sanaqulov Dustmurod va Baxodirov Miranshoh.",
+"Loyiha elektronikani xavfsiz, qulay va qiziqarli o‘rganish uchun yaratildi: xato qilish va qayta urinish mumkin.",
+"U HTML, CSS va JavaScript asosida qurilgan, telefonga moslangan va hisob-kitoblar Om qonuniga tayanadi.",
+"Ilova yetti bo‘limdan iborat: laboratoriya, radio, asboblar, darslik, loyihalar, fizika va test.",
+"Laboratoriyada yigirma uch xil element bor. Sariq kontaktlarni ulab sim tortasiz, elementni sudrab ko‘chirasiz.",
+"Zanjirni ishga tushirsangiz, tok va quvvat hisoblanadi. LED yonadi, slayderlar esa kuchlanish va qarshilikni o‘zgartiradi.",
+"Radio bo‘limida O‘zbekiston stansiyalarini internet orqali tinglaysiz va o‘z radiongizni qo‘shasiz.",
+"Asboblar bo‘limida voltmetr, ampermetr, ommetr va vattmetr, Om qonuni kalkulyatori hamda ossillograf bor.",
+"Darslikda batareya, rezistor, LED, kondensator, tranzistor, Om qonuni va ulash turlari tushuntiriladi.",
+"Loyihalar: Arduino LED, Smart Home, robot mashina va generator. Rezistor rang kodi ham mavjud.",
+"Fizika bo‘limida mashhur olimlar haqida ma’lumot va o‘n to‘rtta formula bo‘yicha kalkulyator bor."
+,"Loyiha mualliflari: Javohir Gʻafurov, Sanaqulov Dustmurod, Baxodirov Miranshoh. E’tiboringiz uchun rahmat!"];
+const S=[...document.querySelectorAll('.sc')],T=D.reduce((a,b)=>a+b,0),$=id=>document.getElementById(id);
+let t=0,play=false,last=0,cur=-1,voice=false;
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function sceneAt(x){let a=0;for(let i=0;i<D.length;i++){a+=D[i];if(x<a)return i}return D.length-1}
+function show(i){if(i===cur)return;cur=i;S.forEach((s,k)=>s.classList.toggle('on',k===i));$('cap').textContent=C[i]}
+let au=null;
+function upd(){show(sceneAt(t));$('bar').style.width=(t/T*100)+'%';$('sk').value=t;$('tm').textContent=f(t)+' / '+f(T)}
+function loop(n){if(!play)return;t+=(n-last)/1000;last=n;if(t>=T){t=T-.01;play=false;$('pb').textContent='↻ Qayta';}if(au&&Math.abs(au.currentTime-t)>.5)au.currentTime=t;if(!play&&au)au.pause();upd();if(play)requestAnimationFrame(loop)}
+$('pb').onclick=()=>{if(t>=T-.1){t=0;cur=-1}play=!play;if(au){au.currentTime=t;play?au.play():au.pause()}$('pb').textContent=play?'⏸ Pauza':'▶ Davom';if(play){last=performance.now();requestAnimationFrame(loop)}else{try{speechSynthesis.cancel()}catch(e){}}upd()};
+$('sk').oninput=e=>{t=+e.target.value;if(au)au.currentTime=t;cur=-1;upd()};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()}catch(e){}};
+upd();
+</script></body></html>

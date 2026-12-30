@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektr montaj virtual laboratoriyasi</title>
+<style>
+:root{--ink:#14304a;--paper:#eef2ef;--line:#b9c6bf;--card:#fff;--lit:#f2b01e;--bad:#c0392b;--ok:#1f8a4c}
+[data-th=dark]{--ink:#dbe8f3;--paper:#0f1a2a;--line:#2f4a60;--card:#172538}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 Bahnschrift,"Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{padding:10px 16px;border-bottom:2px solid var(--ink);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:19px;margin:0}header span{opacity:.7}
+main{display:grid;grid-template-columns:150px minmax(0,1fr) 340px;gap:10px;padding:10px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+.pal{display:grid;grid-template-columns:1fr;gap:6px;align-content:start}
+@media(max-width:1000px){.pal{grid-template-columns:repeat(4,1fr)}}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ink);border-radius:4px;padding:5px 8px;cursor:pointer}
+button:hover,button.on{background:var(--ink);color:var(--paper)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--lit);outline-offset:1px}
+.pi{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-align:center}
+.pi svg{width:52px;height:52px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.sw{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:2px}
+label{cursor:pointer;margin-right:6px}
+svg#s,svg#as{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);touch-action:none;color:var(--ink)}
+svg text{fill:currentColor;stroke:none;font-size:10px}
+svg .c{cursor:grab}svg .pin{fill:var(--card);stroke:currentColor;stroke-width:2;cursor:crosshair}
+svg .pin:hover,svg .pin.pd{fill:var(--lit)}
+.w{fill:none;stroke-width:4;stroke-linecap:round;cursor:pointer}
+.w.live{stroke-dasharray:9 6;animation:fl .6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-15}}
+@media(prefers-reduced-motion:reduce){.w.live{animation:none}}
+.tabs{display:flex;gap:4px;margin-bottom:6px}
+.tab{display:none}.tab.on{display:block}
+textarea{width:100%;height:250px;font:12px/1.4 Consolas,monospace;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:6px;resize:vertical}
+#ser,#ser2{height:150px;overflow:auto;background:#0e1714;color:#8be3a8;font:12px Consolas,monospace;padding:6px;border-radius:4px;margin-top:6px}
+#ser .e,#ser2 .e{color:#ff8b7a}
+.msg{padding:6px 8px;border-left:4px solid var(--ok);background:var(--paper);margin-bottom:6px}.msg.bad{border-color:var(--bad)}
+.m{padding:3px 0}.m.d::before{content:"✔ ";color:var(--ok)}.m::before{content:"○ "}
+table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px solid var(--line)}
+small{opacity:.75}
+.view{display:none}.view.on{display:block}
+header{position:sticky;top:0;z-index:5;background:var(--paper)}.br{font-size:18px;font-weight:700;margin-right:auto}
+.hero{max-width:980px;margin:0 auto;padding:28px 14px}.hero h2{font-size:clamp(26px,5vw,44px);margin:0 0 8px}.hero p{max-width:60ch;margin:0 0 22px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:12px;border-width:2px}.big svg{width:96px;height:64px}.big b{font-size:17px}.big span{font-size:13px;opacity:.85}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:10px;padding:10px}@media(max-width:1000px){.ar{grid-template-columns:1fr}}
+@media(max-width:700px){textarea{font-size:16px}header{padding:8px 10px}}
+@media(pointer:coarse){svg .pin{r:11px}button{min-height:38px}}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600}details p,details li{margin:4px 0}.g{max-width:860px;margin:0 auto;padding:14px}
+.pal2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ink);border-radius:4px;padding:5px}
+#ctl{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#adesc p{margin:4px 0}
+</style></head><body>
+<header><span class="br">⚡ Elektr laboratoriyasi</span><button data-go="v-home">Bosh sahifa</button><button data-go="v-house">Uy montaji</button><button data-go="v-ard">Arduino</button><button data-go="v-guide">Qo'llanma</button><button id="th">🌙 Tun</button></header>
+<section class="view on" id="v-home"><div class="hero"><h2>Xavfsiz virtual elektr laboratoriyasi</h2><p>Real elektr qonunlari (Ohm, quvvat, qisqa tutashuv) asosida ishlaydi. Uyni montaj qiling yoki Arduino bilan tajriba o'tkazing.</p><div class="cards" id="cards"></div></div></section>
+<section class="view" id="v-house"><main>
+<div class="card pal" id="pal"></div>
+<div>
+ <div class="tools card">
+  <span>Sim rangi:</span>
+  <label><input type="radio" name="k" value="ph" checked><i class="sw" style="background:#c0392b"></i>Faza</label>
+  <label><input type="radio" name="k" value="ne"><i class="sw" style="background:#2468b8"></i>Neytral</label>
+  <label><input type="radio" name="k" value="pe"><i class="sw" style="background:#8fb81c"></i>Yer</label>
+  <button id="bs">Namuna</button><button id="ba">⚙ Avto ulash</button><button id="bu">✂ Simlarni uzish</button><button id="bo">⏻ Yuklamalarni o'chirish</button><button id="bd">🗑 O'chirish rejimi</button><button id="bc">Tozalash</button>
+  <small>Ikki uchini bosib sim torting · komponentni sudrang · kalit/avtomat/rozetkani bosib yoqing · o'ng tugma — o'chirish</small>
+ </div>
+ <svg id="s" viewBox="0 0 900 560" role="img" aria-label="Uy rejasi"></svg>
+</div>
+<div class="card">
+ <div class="tabs"><button class="on" data-t="t1">Hisob</button><button data-t="t2">Arduino kod</button><button data-t="t3">Topshiriq</button></div>
+ <div class="tab on" id="t1"><div class="msg" id="msg"></div><table id="tb"></table></div>
+ <div class="tab" id="t2">
+  <textarea id="code" spellcheck="false">#define RELE 7
+
+void setup() {
+  pinMode(RELE, OUTPUT);
+  pinMode(2, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(RELE, HIGH);
+  Serial.println("Rele yoqildi");
+  delay(2000);
+  digitalWrite(RELE, LOW);
+  Serial.println("Rele o'chdi");
+  delay(2000);
+}</textarea>
+  <div class="tools" style="margin-top:6px"><button id="br">▶ Ishga tushirish</button><button id="bx">■ To'xtatish</button></div>
+  <small>Rele — 7-pin, LED — 13-pin, tugma — 2-pin (bosilganda LOW). Arduino platasidagi tugmani bosib turing.</small>
+  <div id="ser"></div>
+ </div>
+ <div class="tab" id="t3"><div id="ms"></div></div>
+</div>
+</main></section>
+<section class="view" id="v-ard"><div class="ar">
+ <div><div class="tools card pal2"><select id="apre" aria-label="Sxema"></select><span id="apal" class="pal2"></span></div>
+ <svg id="as" viewBox="0 0 640 520" role="img" aria-label="Arduino stol"></svg>
+ <div class="card" id="ctl"></div><small>Pinni bosib, keyin boshqa pinni bosing — sim ulanadi. Qismni sudrang. Tugmani bosib turing. O'ng tugma yoki 🗑 rejimi bilan o'chiring.</small></div>
+ <div class="card"><div class="msg" id="amsg"></div><div id="adesc"></div><textarea id="code2" spellcheck="false" style="height:230px"></textarea>
+ <div class="tools" style="margin-top:6px"><button id="ar">▶ Ishga tushirish</button><button id="ax">■ To'xtatish</button><button id="af">↺ Tiklash</button><button id="ac">🧹 Tozalash</button><button id="ad_">🗑 O'chirish rejimi</button></div><div id="ser2"></div></div>
+</div></section>
+<section class="view" id="v-guide"><div class="g card">
+<h2>Qo'llanma</h2>
+<details open><summary>Elektronika asoslari</summary><ul><li><b>Kuchlanish (U, volt)</b> — zaryadni siljituvchi "bosim". Uy rozetkasida 220 V.</li><li><b>Tok (I, amper)</b> — sim orqali o'tayotgan zaryad oqimi.</li><li><b>Qarshilik (R, om)</b> — tokka to'siq. <b>Ohm qonuni: I = U / R</b>.</li><li><b>Quvvat (P, vatt)</b> — P = U · I. 1500 W isitgich 220 V da ≈ 6,8 A tortadi.</li><li><b>Ketma-ket ulash</b> — tok bitta, kuchlanish bo'linadi (chiroqlar xira yonadi). <b>Parallel</b> — kuchlanish bir xil, toklar qo'shiladi.</li></ul></details>
+<details><summary>Uy montaji va xavfsizlik</summary><ul><li>Zanjir: shit → avtomat → kalit → iste'molchi → neytral → shit.</li><li><b>Faza</b> (qizil) kalit orqali uziladi, <b>neytral</b> (ko'k) to'g'ridan-to'g'ri ulanadi, <b>yer</b> — sariq-yashil.</li><li><b>Qisqa tutashuv</b> — faza va neytral to'g'ridan-to'g'ri tutashishi: tok cheksiz oshadi. Avtomat shuning uchun kerak.</li><li><b>Ortiqcha yuklama</b> — bitta liniyaga juda ko'p quvvat (16 A dan ortiq). Ortiqcha qurilmani o'chiring.</li><li>Virtual laboratoriyada xato qilsangiz hech narsa zarar ko'rmaydi, haqiqiy 220 V bilan esa faqat malakali elektrik ishlasin.</li></ul></details>
+<details><summary>Rezistor va LED</summary><p>LED taxminan 2 V da yonadi va tokni o'zi cheklay olmaydi. Arduino pini 5 V beradi, demak rezistor kerak: R = (5 − 2) / I. 15 mA uchun ≈ 220 Ω. 30 mA dan oshsa LED kuyadi — laboratoriyada 10 Ω qo'yib ko'ring.</p></details>
+<details><summary>Arduino buyruqlari</summary><ul><li><code>pinMode(pin, OUTPUT)</code> — pinni chiqish qilish.</li><li><code>digitalWrite(pin, HIGH/LOW)</code> — 5 V yoki 0 V berish.</li><li><code>digitalRead(pin)</code> — tugma holatini o'qish (<code>INPUT_PULLUP</code> bilan bosilganda LOW).</li><li><code>analogWrite(pin, 0..255)</code> — PWM, LED yorqinligi. <code>analogRead(A0)</code> — 0..1023.</li><li><code>delay(ms)</code>, <code>Serial.println(x)</code>, <code>map(x, a, b, c, d)</code>.</li></ul></details>
+<details><summary>Arduino sxemalari nima qila oladi</summary><ul><li><b>LED yoqish</b> — chiqish pinini boshqarish asosi.</li><li><b>Tugma + LED</b> — kirish o'qib, chiqishni boshqarish.</li><li><b>Svetofor</b> — vaqt bo'yicha ketma-ket boshqaruv.</li><li><b>Buzzer</b> — signalizatsiya, ogohlantirish.</li><li><b>Dimmer</b> — analog signalni o'qib, PWM bilan yorqinlikni sozlash.</li></ul></details>
+</div></section>
+<script>
+const T={
+ src:{n:"Elektr shit 220V",s:"Shit",pins:{L:[-36,-14],N:[-36,14]},hh:34},
+ brk:{n:"Avtomat 16A",s:"Avtomat",pins:{a:[-30,0],b:[30,0]},hh:20},
+ sw:{n:"Kalit",s:"Kalit",pins:{a:[-30,0],b:[30,0]},hh:20},
+ lamp:{n:"Chiroq 60W",s:"Chiroq",R:806.7,P:60,pins:{a:[-30,0],b:[30,0]},hh:20},
+ heater:{n:"Isitgich 1500W",s:"Isitgich",R:32.3,P:1500,pins:{a:[-30,0],b:[30,0]},hh:20},
+ sock:{n:"Rozetka + dazmol 1000W",s:"Rozetka",R:48.4,P:1000,pins:{a:[-30,0],b:[30,0]},hh:20},
+ ard:{n:"Arduino + rele",s:"Arduino",pins:{COM:[54,-14],NO:[54,14]},hh:36}
+};
+const COL={ph:"#c0392b",ne:"#2468b8",pe:"#8fb81c"};
+let comps=[],wires=[],uid=1,pend=null,relay=false,led=false,btn=false,active=false,run=0,d=null,res={};
+const svg=document.getElementById("s"),$=id=>document.getElementById(id);
+const house=`<g fill="none" stroke="currentColor" stroke-width="5"><rect x="30" y="30" width="840" height="500"/><path d="M420 30V150M420 210V300M30 300H200M250 300H420M420 300H860M420 300V380M420 430V530M640 300V380M640 430V530" stroke-width="3"/></g>
+<g opacity=".55" style="font-size:13px"><text x="48" y="54">Zal</text><text x="438" y="54">Oshxona</text><text x="48" y="322">Yotoqxona</text><text x="438" y="322">Hammom</text><text x="658" y="322">Kirish / elektr shit</text></g>`;
+function icon(t,c){c=c||{on:t=="brk",plug:0};
+ const L=c.on?`<path d="M-24 0H24"/>`:`<path d="M-24 0L18-16"/>`;
+ return({
+ src:`<rect x="-34" y="-30" width="68" height="60" rx="4" fill="var(--card)"/><path d="M-4-20L-14 2h9l-4 14 14-22h-9z" fill="var(--lit)"/><text x="0" y="26">220V</text><text x="-30" y="-16">L</text><text x="-30" y="22">N</text>`,
+ brk:`<rect x="-24" y="-18" width="48" height="36" rx="4" fill="var(--card)"/><path d="${c.on?"M-8-10V10":"M-8-10L4 6"}" stroke-width="5"/><text x="-8" y="30">16A</text>`,
+ sw:`<circle cx="-24" cy="0" r="3"/><circle cx="24" cy="0" r="3"/>${L}`,
+ lamp:`${c.p?'<circle r="60" fill="var(--lit)" opacity=".2" stroke="none"/>':""}<circle cx="0" cy="0" r="17" fill="${c.p?"var(--lit)":"var(--card)"}" fill-opacity="${c.p?Math.max(.25,c.p):1}"/><path d="M-12-12L12 12M12-12L-12 12"/>`,
+ heater:`<rect x="-24" y="-14" width="48" height="28" rx="3" fill="${c.p?"#ff7a2f":"var(--card)"}" fill-opacity="${c.p?Math.max(.3,c.p):1}"/><path d="M-18 6l6-12 6 12 6-12 6 12 6-12 6 12"/>`,
+ sock:`<rect x="-20" y="-20" width="40" height="40" rx="9" fill="var(--card)"/><circle cx="-7" cy="0" r="3"/><circle cx="7" cy="0" r="3"/>${c.on?`<rect x="-14" y="-12" width="28" height="24" rx="3" fill="${c.p?"#ff7a2f":"#9aa"}" fill-opacity=".9"/><text x="-12" y="4" style="fill:#fff">dazmol</text>`:""}`,
+ ard:`<rect x="-50" y="-34" width="100" height="68" rx="5" fill="#0f7c86" stroke="#06454b"/><text x="-40" y="-18" style="fill:#fff;font-size:11px">ARDUINO</text><circle cx="-36" cy="-4" r="4" fill="${c.led?"#ffd23f":"#4a5"}"/><text x="-28" y="0" style="fill:#fff;font-size:8px">13</text><rect x="-8" y="-8" width="40" height="24" fill="#222"/><text x="-4" y="8" style="fill:#fff;font-size:8px">RELE 7</text><circle class="btn" cx="-30" cy="18" r="9" fill="${c.btn?"#222":"#d33"}" style="cursor:pointer"/><text x="-18" y="21" style="fill:#fff;font-size:8px">D2</text>`
+ })[t]}
+const pal=$("pal");
+Object.keys(T).forEach(t=>{const b=document.createElement("button");b.className="pi";b.innerHTML=`<svg viewBox="-56 -40 112 80" fill="none" stroke="currentColor" stroke-width="2">${icon(t)}</svg>${T[t].s}`;b.title=T[t].n;b.onclick=()=>add(t);pal.appendChild(b)});
+function add(t,x,y){const c={id:"c"+uid++,t,x:x||(120+(uid%6)*60),y:y||(110+(uid%5)*50),on:t=="brk"};comps.push(c);draw();return c}
+const get=id=>comps.find(c=>c.id==id);
+function pp(k){const[a,b]=k.split(".");const c=get(a);return[c.x+T[c.t].pins[b][0],c.y+T[c.t].pins[b][1]]}
+function solve(dep){dep=dep||0;
+ const par={},f=k=>{if(!(k in par))par[k]=k;return par[k]===k?k:(par[k]=f(par[k]))},u=(a,b)=>{par[f(a)]=f(b)};
+ comps.forEach(c=>{if((c.t=="sw"||c.t=="brk")&&c.on)u(c.id+".a",c.id+".b");if(c.t=="ard"&&relay)u(c.id+".COM",c.id+".NO")});
+ wires.forEach(w=>u(w.a,w.b));
+ const R={msg:"",cls:"",P:{},V:{},I:{},tot:0,live:()=>false,list:[]};
+ const s=comps.find(c=>c.t=="src");
+ if(!s){R.msg="Avval elektr shitni (220V) ish maydoniga qo'ying.";return R}
+ const Lk=f(s.id+".L"),Nk=f(s.id+".N"),trip=why=>{const b=comps.filter(c=>c.t=="brk"&&c.on);if(!b.length||dep)return null;b.forEach(c=>c.on=false);const r=solve(1);if(!r.short){r.msg=why+" Avtomat o'chdi — tokni qayta yoqish uchun uni bosing.";r.cls="bad"}return r};
+ if(Lk==Nk){const r=trip("QISQA TUTASHUV!");if(r)return r;R.short=1;R.cls="bad";R.msg="QISQA TUTASHUV! Faza va neytral tutashdi"+(comps.some(c=>c.t=="brk")?" (avtomat himoya qila olmadi).":" va himoya avtomati yo'q — yong'in xavfi!");return R}
+ const loads=comps.filter(c=>T[c.t].R&&(c.t!="sock"||c.on)&&!c.off).map(c=>({c,a:f(c.id+".a"),b:f(c.id+".b"),g:1/T[c.t].R}));
+ const idx={};let n=0;loads.forEach(l=>[l.a,l.b].forEach(k=>{if(k!=Lk&&k!=Nk&&!(k in idx))idx[k]=n++}));
+ const G=Array.from({length:n},()=>Array(n+1).fill(0)),Vf=k=>k==Lk?220:0;
+ loads.forEach(l=>[[l.a,l.b],[l.b,l.a]].forEach(([p,q])=>{if(p in idx){const i=idx[p];G[i][i]+=l.g;if(q in idx)G[i][idx[q]]-=l.g;else G[i][n]+=l.g*Vf(q)}}));
+ for(let i=0;i<n;i++)G[i][i]+=1e-9;
+ for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(G[r][i])>Math.abs(G[m][i]))m=r;[G[i],G[m]]=[G[m],G[i]];for(let r=0;r<n;r++)if(r!=i){const k=G[r][i]/G[i][i];for(let c=i;c<=n;c++)G[r][c]-=k*G[i][c]}}
+ const x=G.map((r,i)=>r[n]/r[i]),V=k=>k==Lk?220:k==Nk?0:(k in idx?x[idx[k]]:0);
+ let tot=0;
+ loads.forEach(l=>{const I=(V(l.a)-V(l.b))*l.g,Rr=1/l.g;R.I[l.c.id]=I;R.V[l.c.id]=Math.abs(V(l.a)-V(l.b));R.P[l.c.id]=I*I*Rr;if(l.a==Lk)tot+=I;if(l.b==Lk)tot-=I});
+ R.tot=Math.abs(tot);R.live=k=>V(f(k))>5;
+ if(R.tot>16){const r=trip("Ortiqcha yuklama ("+R.tot.toFixed(1)+" A > 16 A)!");if(r)return r;R.cls="bad";R.msg="Ortiqcha yuklama "+R.tot.toFixed(1)+" A — himoya avtomati yo'q!";return R}
+ const lit=Object.values(R.P).some(p=>p>1);
+ R.msg=lit?"Zanjir ishlayapti. Umumiy tok "+R.tot.toFixed(2)+" A, quvvat "+(R.tot*220).toFixed(0)+" W.":"Zanjir ochiq yoki yopilmagan — tok o'tmayapti.";
+ return R}
+function draw(){
+ res=solve();let h=house;
+ wires.forEach(w=>{const a=pp(w.a),b=pp(w.b),m=(a[0]+b[0])/2;h+=`<path class="w${res.live(w.a)?" live":""}" d="M${a[0]} ${a[1]}H${m}V${b[1]}H${b[0]}" stroke="${COL[w.k]}" data-w="${w.id}"/>`});
+ comps.forEach(c=>{const t=T[c.t],p=(res.P[c.id]||0)/(t.P||1),o=res.P[c.id]>1;
+  h+=`<g class="c" data-id="${c.id}" transform="translate(${c.x} ${c.y})" fill="none" stroke="currentColor" stroke-width="2">${icon(c.t,{on:c.on,p:o?Math.min(1,p):0,led,btn,plug:c.on})}<text y="${t.hh+12}" text-anchor="middle">${t.s}${c.off?" ⏻ o'chiq":""}${o?` · ${res.V[c.id].toFixed(0)}V ${res.I[c.id].toFixed(2)}A`:""}</text>`;
+  for(const k in t.pins)h+=`<circle class="pin${pend==c.id+"."+k?" pd":""}" data-p="${c.id}.${k}" cx="${t.pins[k][0]}" cy="${t.pins[k][1]}" r="6"/>`;
+  h+="</g>"});
+ svg.innerHTML=h;panel()}
+function panel(){
+ $("msg").textContent=res.msg;$("msg").className="msg "+(res.cls||"");
+ $("tb").innerHTML=comps.filter(c=>T[c.t].R).map(c=>`<tr><td>${T[c.t].s}</td><td>${(res.V[c.id]||0).toFixed(0)} V</td><td>${(res.I[c.id]||0).toFixed(2)} A</td><td>${(res.P[c.id]||0).toFixed(0)} W</td></tr>`).join("")+`<tr><td><b>Jami</b></td><td>220 V</td><td>${(res.tot||0).toFixed(2)} A</td><td>${((res.tot||0)*220).toFixed(0)} W</td></tr>`;
+ const lit=t=>comps.some(c=>c.t==t&&res.P[c.id]>1),M=[
+  ["Kalit orqali chiroqni yoqing (shit → avtomat → kalit → chiroq → neytral)",lit("lamp")&&comps.some(c=>c.t=="sw"&&c.on)],
+  ["Rozetkaga dazmolni ulab (bosib) ishlating",comps.some(c=>c.t=="sock"&&c.on&&res.P[c.id]>1)],
+  ["Arduino rele orqali chiroqni avtomatik yoqing",active&&relay&&lit("lamp")],
+  ["Qisqa tutashuvda avtomat tokni o'chirsin",comps.some(c=>c.t=="brk")&&!comps.find(c=>c.t=="brk").on&&/QISQA|Ortiqcha/.test(res.msg)]];
+ $("ms").innerHTML=M.map(m=>`<div class="m${m[1]?" d":""}">${m[0]}</div>`).join("")+"<small>Maslahat: qisqa tutashuvni sinash uchun faza va neytralni bevosita ulang.</small>"}
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+svg.addEventListener("pointerdown",e=>{
+ if(e.target.closest(".btn")){btn=true;draw();return}
+ if(e.button||e.target.closest(".pin"))return;
+ const g=e.target.closest("[data-id]");if(!g)return;const c=get(g.dataset.id),p=pt(e);if(delMode){rm(c.id);return}d={c,dx:p.x-c.x,dy:p.y-c.y,m:0,sx:p.x,sy:p.y}});
+addEventListener("pointermove",e=>{if(!d)return;const p=pt(e);if(Math.hypot(p.x-d.sx,p.y-d.sy)>4)d.m=1;if(d.m){d.c.x=Math.max(40,Math.min(860,Math.round((p.x-d.dx)/10)*10));d.c.y=Math.max(40,Math.min(520,Math.round((p.y-d.dy)/10)*10));draw()}});
+addEventListener("pointerup",()=>{if(btn){btn=false;draw()}if(d){if(!d.m&&["sw","brk","sock","lamp","heater"].includes(d.c.t)){const c=d.c;if(c.t=="lamp"||c.t=="heater")c.off=!c.off;else c.on=!c.on;draw()}d=null}});
+svg.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(delMode&&w){wires=wires.filter(x=>x.id!=w.dataset.w);draw();return}const p=e.target.closest(".pin");if(!p)return;const k=p.dataset.p;
+ if(!pend)pend=k;else if(pend!=k){const kind=document.querySelector("input[name=k]:checked").value;if(!wires.some(w=>(w.a==pend&&w.b==k)||(w.a==k&&w.b==pend)))wires.push({id:"w"+uid++,a:pend,b:k,k:kind});pend=null}else pend=null;draw()});
+svg.addEventListener("contextmenu",e=>{e.preventDefault();const w=e.target.closest("[data-w]"),g=e.target.closest("[data-id]");
+ if(w)wires=wires.filter(x=>x.id!=w.dataset.w);else if(g){const id=g.dataset.id;comps=comps.filter(c=>c.id!=id);wires=wires.filter(x=>!x.a.startsWith(id+".")&&!x.b.startsWith(id+"."))}draw()});
+addEventListener("keydown",e=>{if(e.key=="Escape"){pend=null;draw()}});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on")});
+function sample(){comps=[];wires=[];uid=1;
+ const s=add("src",800,440),b=add("brk",700,400),w=add("sw",300,250),l=add("lamp",200,130);b.on=true;
+ const W=(a,c,k)=>wires.push({id:"w"+uid++,a,b:c,k});
+ W(s.id+".L",b.id+".b","ph");W(b.id+".a",w.id+".b","ph");W(w.id+".a",l.id+".b","ph");W(l.id+".a",s.id+".N","ne");draw()}
+$("bs").onclick=sample;$("bc").onclick=()=>{comps=[];wires=[];pend=null;draw()};
+// ---- umumiy ----
+const HR={n:0},AR={n:0};let delMode=false;
+const logTo=el=>(t,c)=>{const e=document.createElement("div");e.textContent=t;if(c)e.className=c;el.appendChild(e);el.scrollTop=1e9};
+function rm(id){comps=comps.filter(c=>c.id!=id);wires=wires.filter(x=>!x.a.startsWith(id+".")&&!x.b.startsWith(id+"."));draw()}
+$("bd").onclick=e=>{delMode=!delMode;e.target.classList.toggle("on",delMode)};
+$("bu").onclick=()=>{wires=[];pend=null;draw()};
+$("bo").onclick=()=>{const a=comps.some(c=>T[c.t].P&&!c.off);comps.forEach(c=>{if(T[c.t].P)c.off=a});draw()};
+$("ba").onclick=()=>{const s=comps.find(c=>c.t=="src");if(!s)return draw();wires=[];let pin=s.id+".L";const W=(a,b,k)=>wires.push({id:"w"+uid++,a,b,k});
+ comps.filter(c=>c.t=="brk"||c.t=="sw").forEach(c=>{W(pin,c.id+".b","ph");pin=c.id+".a"});
+ comps.filter(c=>T[c.t].P).forEach(c=>{W(pin,c.id+".b","ph");W(c.id+".a",s.id+".N","ne")});draw()};
+async function exec(code,api,R,log){
+ const id=++R.n,TY="int|long|float|double|bool|boolean|byte|char|String",tr=new RegExp("\\b(?:unsigned\\s+)?(?:"+TY+")\\s+","g");
+ let js=code.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\/\/.*$/gm,"").replace(/#include.*$/gm,"").replace(/#define\s+(\w+)\s+(.+)$/gm,"const $1=$2;");
+ const names=[...js.matchAll(new RegExp("\\b(?:void|"+TY+")\\s+(\\w+)\\s*\\([^)]*\\)\\s*\\{","g"))].map(m=>m[1]);
+ js=js.replace(new RegExp("\\b("+names.concat("delay").join("|")+")\\s*\\(","g"),"await $1(")
+  .replace(new RegExp("\\b(?:void|"+TY+")\\s+await\\s+(\\w+)\\s*\\(([^)]*)\\)","g"),(m,n,a)=>"async function "+n+"("+a.replace(tr,"")+")")
+  .replace(/\b(while|for)\s*\(([^)]*)\)\s*\{/g,"$1($2){await tick();")
+  .replace(new RegExp("\\b(?:const\\s+)?(?:unsigned\\s+)?(?:"+TY+")\\s+(\\w+)\\s*\\[\\s*\\w*\\s*\\]\\s*=\\s*\\{([^}]*)\\}","g"),"let $1=[$2]")
+  .replace(new RegExp("\\b(?:unsigned\\s+)?(?:"+TY+")\\s+(\\w+)\\s*\\[\\s*(\\w+)\\s*\\]\\s*;","g"),"let $1=new Array($2).fill(0);")
+  .replace(/\bServo\s+(\w+)\s*;/g,"let $1=new Servo();")
+  .replace(new RegExp("\\b(?:const\\s+)?(?:unsigned\\s+)?(?:"+TY+")\\s+(?=\\w+\\s*(?:=|;|,))","g"),"let ");
+ let T=0,PB="";const delay=ms=>new Promise((r,j)=>setTimeout(()=>id===R.n?r():j("stop"),Math.max(1,ms)));
+ const A=Object.assign({HIGH:1,LOW:0,OUTPUT:1,INPUT:0,INPUT_PULLUP:2,A0:"A0",A1:"A1",A2:"A2",A3:"A3",A4:"A4",A5:"A5",LED_BUILTIN:13,
+  map:(x,a,b,c,e)=>Math.trunc((x-a)*(e-c)/(b-a)+c),abs:Math.abs,min:Math.min,max:Math.max,sqrt:Math.sqrt,constrain:(x,a,b)=>Math.min(b,Math.max(a,x)),
+  random:(a,b)=>b===undefined?Math.floor(Math.random()*a):a+Math.floor(Math.random()*(b-a)),delay,delayMicroseconds(){},millis:()=>performance.now()|0,pinMode(){},tone(){},noTone(){},
+  tick:async()=>{if(++T%300==0)await new Promise(r=>setTimeout(r,0));if(id!==R.n)throw "stop"},
+  Servo:class{attach(p){this.p=p}write(a){if(api.servo)api.servo(this.p,a)}detach(){}},
+  Serial:{begin(){},println:x=>{log(PB+String(x===undefined?"":x));PB=""},print:x=>{PB+=String(x)}}},api);
+ let f;
+ try{f=new Function(...Object.keys(A),js+"\nreturn [typeof setup=='function'?setup:null,typeof loop=='function'?loop:null];")(...Object.values(A))}
+ catch(err){log("Kompilyatsiya xatosi: "+err.message,"e");return}
+ log("Dastur ishga tushdi");
+ try{if(f[0])await f[0]();while(id===R.n){if(f[1])await f[1]();await delay(1)}}
+ catch(err){if(err!="stop")log("Xato: "+(err.message||err),"e")}}
+// ---- uy: rele ----
+const log=logTo($("ser"));
+async function start(){stop();$("ser").innerHTML="";active=true;draw();await exec($("code").value,{digitalWrite(p,v){if(p==7)relay=v==1;if(p==13)led=v==1;draw()},digitalRead:p=>p==2?(btn?0:1):0},HR,log)}
+function stop(){HR.n++;active=false;relay=false;led=false;draw()}
+$("br").onclick=start;$("bx").onclick=()=>{stop();log("To'xtatildi")};
+// ---- Arduino laboratoriyasi ----
+// ==SIM==
+const PN=[...Array(12)].map((_,i)=>"D"+(i+2)).concat(["A0","A1","A2","A3","A4","A5","5V","GND","GND2"]);
+const BX=i=>30+i*28,LC=[["#e33",1.9],["#fc3",2],["#3c4",2.1],["#39f",3]],RV=[10,100,220,330,1000,4700,10000,100000];
+const AT={led:{n:"LED",p:{A:[0,-28],K:[0,28]}},res:{n:"Rezistor",p:{a:[-34,0],b:[34,0]}},btn:{n:"Tugma",p:{a:[-30,0],b:[30,0]}},buz:{n:"Buzzer",p:{p:[0,-28],n:[0,28]}},
+ pot:{n:"Potensiometr",p:{t:[-34,0],w:[0,28],b:[34,0]}},ldr:{n:"Fotorezistor",p:{a:[-34,0],b:[34,0]}},srv:{n:"Servo",p:{S:[-24,30],V:[0,30],G:[24,30]}}};
+let ac=[],aw=[],st={},S={V:()=>0,lv:{},I:{},msg:[]},dirty=true,nid=100;
+function asolve(){
+ const par={},f=k=>{if(!(k in par))par[k]=k;return par[k]===k?k:(par[k]=f(par[k]))},u=(a,b)=>{par[f(a)]=f(b)};
+ aw.forEach(w=>u(w.a,w.b));u("B.GND","B.GND2");ac.forEach(c=>{if(c.t=="btn"&&c.on)u(c.id+".a",c.id+".b")});
+ const Rz={msg:[],V:()=>0,net:f,lv:{},I:{},buzz:0,freq:440};
+ if(f("B.5V")==f("B.GND")){Rz.msg.push("5V va GND tutashdi — qisqa tutashuv! Simlarni tekshiring.");return Rz}
+ let idx,x,adj,pw;
+ for(let it=0;it<14;it++){
+  idx={};const nets=[],N=k=>{k=f(k);if(!(k in idx)){idx[k]=nets.length;nets.push(k)}return idx[k]};
+  PN.forEach(p=>N("B."+p));ac.forEach(c=>Object.keys(AT[c.t].p).forEach(p=>N(c.id+"."+p)));
+  const n=nets.length,G=Array.from({length:n},()=>Array(n+1).fill(0));adj={};pw={};
+  const r2=(i,j,g)=>{G[i][i]+=g;G[j][j]+=g;G[i][j]-=g;G[j][i]-=g;(adj[i]=adj[i]||[]).push(j);(adj[j]=adj[j]||[]).push(i)},src=(i,g,v)=>{G[i][i]+=g;G[i][n]+=g*v},E=[];
+  src(N("B.5V"),1e3,5);src(N("B.GND"),1e3,0);
+  PN.forEach(p=>{const s=st[p]||{};if(p[0]=="5"||p[0]=="G")return;if(s.m==1&&!s.dead){src(N("B."+p),1/25,s.v?5:0);if(s.v&&s.duty<1)pw[N("B."+p)]=s.duty}else if(s.m==2)src(N("B."+p),1/20000,5)});
+  ac.forEach(c=>{const k=p=>N(c.id+"."+p);
+   if(c.t=="res")r2(k("a"),k("b"),1/c.R);else if(c.t=="ldr")r2(k("a"),k("b"),1/(1000*Math.pow(100,1-c.v)));
+   else if(c.t=="buz")r2(k("p"),k("n"),1/150);else if(c.t=="srv")r2(k("V"),k("G"),1/40);
+   else if(c.t=="pot"){r2(k("t"),k("w"),1/(10000*(1-c.v)+1));r2(k("w"),k("b"),1/(10000*c.v+1))}
+   else if(c.t=="led"&&!c.burn){const a=k("A"),b=k("K"),vf=LC[c.col][1];E.push({c,a,b,vf});if(c.on_){const g=.1;G[a][a]+=g;G[b][b]+=g;G[a][b]-=g;G[b][a]-=g;G[a][n]+=g*vf;G[b][n]-=g*vf}}});
+  for(let i=0;i<n;i++)G[i][i]+=1e-9;
+  for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(G[r][i])>Math.abs(G[m][i]))m=r;[G[i],G[m]]=[G[m],G[i]];for(let r=0;r<n;r++)if(r!=i){const q=G[r][i]/G[i][i];if(q)for(let c=i;c<=n;c++)G[r][c]-=q*G[i][c]}}
+  x=G.map((r,i)=>r[n]/r[i]);let ch=0;
+  E.forEach(e=>{const vd=x[e.a]-x[e.b],I=(vd-e.vf)*.1;e.I=I;if(e.c.on_&&I<0){e.c.on_=false;ch=1}else if(!e.c.on_&&vd>e.vf){e.c.on_=true;ch=1}else if(e.c.on_&&I>.03){e.c.burn=1;e.c.on_=false;ch=1}});
+  PN.forEach(p=>{const s=st[p]||{};if(s.m==1&&!s.dead&&p[0]!="5"&&p[0]!="G"){const I=((s.v?5:0)-x[idx[f("B."+p)]])*.04;if(Math.abs(I)>.04){s.dead=1;ch=1}}});
+  Rz.E=E;if(!ch)break}
+ const V=k=>x[idx[f(k)]]||0;Rz.V=V;
+ const dd=s0=>{const seen={[s0]:1},q=[s0];let b=1;while(q.length){const a=q.pop();if(pw[a]!==undefined)b=Math.min(b,pw[a]);(adj[a]||[]).forEach(z=>{if(!seen[z]){seen[z]=1;q.push(z)}})}return b};
+ (Rz.E||[]).forEach(e=>{const I=e.c.on_?Math.max(0,e.I):0;Rz.I[e.c.id]=I;Rz.lv[e.c.id]=Math.min(1,I/.012)*Math.min(dd(e.a),dd(e.b))});
+ ac.forEach(c=>{if(c.t=="buz"&&(V(c.id+".p")-V(c.id+".n"))/150>.005)Rz.buzz=1});
+ PN.forEach(p=>{if(st[p]&&st[p].tf&&st[p].v)Rz.freq=st[p].tf});
+ return Rz}
+// ==/SIM==
+const pn=p=>typeof p=="string"?p:"D"+p,AS=$("as"),alog=logTo($("ser2"));
+let aSel=null,apend=null,ag=null,aRun=false,aDel=false,sa={},AC,osc,gn;
+function snd(f){try{if(!f){if(gn)gn.gain.value=0;return}AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(!osc){osc=AC.createOscillator();gn=AC.createGain();osc.type="square";osc.connect(gn);gn.connect(AC.destination);osc.start()}osc.frequency.value=f;gn.gain.value=.03;if(AC.state=="suspended")AC.resume()}catch(e){}}
+const apos=k=>{const[i,p]=k.split(".");if(i=="B")return[BX(PN.indexOf(p)),64];const c=ac.find(z=>z.id==i);return[c.x+AT[c.t].p[p][0],c.y+AT[c.t].p[p][1]]};
+const ach=(c,w,pin,x,col)=>{const r=c("res",x,150,{R:220}),l=c("led",x+80,230,{col:col||0});w("B."+pin,r+".a");w(r+".b",l+".A");w(l+".K","B.GND")};
+const PS=[
+{n:"1. LED miltillashi (Blink)",d:"Eng birinchi sxema: D13 → 220 Ω → LED → GND. Tok I = (5 − 1,9) / 245 ≈ 12 mA. Rezistorni 10 Ω qilib ko'ring — LED kuyadi.",b(c,w){ach(c,w,"D13",300)},code:`void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}`},
+{n:"2. Tugma bilan LED",d:"Tugma D2 ni GND ga tutashtiradi. INPUT_PULLUP bilan bosilmaganda pin HIGH, bosilganda LOW. Tugmani bosib turing.",b(c,w){const t=c("btn",120,160);w("B.D2",t+".a");w(t+".b","B.GND");ach(c,w,"D12",300)},code:`void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(12, OUTPUT);
+}
+void loop() {
+  if (digitalRead(2) == LOW) digitalWrite(12, HIGH);
+  else digitalWrite(12, LOW);
+}`},
+{n:"3. Svetofor",d:"Uch LED (qizil, sariq, yashil) D8, D9, D10 da. Dastur ularni vaqt bo'yicha navbat bilan yoqadi.",b(c,w){ach(c,w,"D8",40,0);ach(c,w,"D9",230,1);ach(c,w,"D10",420,2)},code:`void setup() {
+  pinMode(8, OUTPUT); pinMode(9, OUTPUT); pinMode(10, OUTPUT);
+}
+void loop() {
+  digitalWrite(8, HIGH); delay(3000); digitalWrite(8, LOW);
+  digitalWrite(9, HIGH); delay(1000); digitalWrite(9, LOW);
+  digitalWrite(10, HIGH); delay(3000); digitalWrite(10, LOW);
+  digitalWrite(9, HIGH); delay(1000); digitalWrite(9, LOW);
+}`},
+{n:"4. Yorqinlik (PWM fade)",d:"analogWrite(pin, 0..255) PWM beradi: LED yorqinligi silliq o'zgaradi. PWM pinlar: 3, 5, 6, 9, 10, 11.",b(c,w){ach(c,w,"D9",300,3)},code:`int br = 0;
+int step = 5;
+void setup() {
+  pinMode(9, OUTPUT);
+}
+void loop() {
+  analogWrite(9, br);
+  br += step;
+  if (br <= 0 || br >= 255) step = -step;
+  delay(20);
+}`},
+{n:"5. Dimmer (potensiometr)",d:"Potensiometr A0 ga 0..5 V beradi, analogRead 0..1023 qaytaradi. map() uni 0..255 ga o'tkazadi. Tanlab, sirpanchini suring.",b(c,w){const p=c("pot",450,150,{v:.5});w("B.5V",p+".t");w(p+".b","B.GND");w(p+".w","B.A0");ach(c,w,"D9",100)},code:`void setup() {
+  pinMode(9, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int v = analogRead(A0);
+  analogWrite(9, map(v, 0, 1023, 0, 255));
+  Serial.println(v);
+  delay(200);
+}`},
+{n:"6. Tungi chiroq (fotorezistor)",d:"Fotorezistor + 10 kΩ kuchlanish bo'luvchi hosil qiladi. Qorong'ida qarshilik oshadi, A0 kuchlanishi tushadi, LED yonadi. Fotorezistorni tanlab yorug'likni o'zgartiring.",b(c,w){const l=c("ldr",300,150,{v:.7}),r=c("res",400,150,{R:10000});w("B.5V",l+".a");w(l+".b","B.A0");w(l+".b",r+".a");w(r+".b","B.GND");ach(c,w,"D13",60)},code:`void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  int light = analogRead(A0);
+  if (light < 300) digitalWrite(13, HIGH);
+  else digitalWrite(13, LOW);
+  delay(100);
+}`},
+{n:"7. Servo",d:"Servo uch simli: signal (S) D9 ga, V — 5V, G — GND. Dastur 0° dan 180° gacha aylantiradi.",b(c,w){const v=c("srv",300,200);w("B.D9",v+".S");w(v+".V","B.5V");w(v+".G","B.GND")},code:`#include <Servo.h>
+Servo s;
+void setup() {
+  s.attach(9);
+}
+void loop() {
+  for (int a = 0; a <= 180; a += 3) { s.write(a); delay(20); }
+  for (int a = 180; a >= 0; a -= 3) { s.write(a); delay(20); }
+}`},
+{n:"8. Yugurma chiroqlar",d:"To'rtta LED massivda (D8..D11). for sikli ularni birin-ketin yoqadi.",b(c,w){[8,9,10,11].forEach((p,i)=>ach(c,w,"D"+p,20+i*150,i))},code:`int leds[] = {8, 9, 10, 11};
+void setup() {
+  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);
+}
+void loop() {
+  for (int i = 0; i < 4; i++) { digitalWrite(leds[i], HIGH); delay(120); digitalWrite(leds[i], LOW); }
+  for (int i = 2; i > 0; i--) { digitalWrite(leds[i], HIGH); delay(120); digitalWrite(leds[i], LOW); }
+}`},
+{n:"9. SOS signali (buzzer)",d:"Buzzer D6 da, LED D13 da. dot() va dash() funksiyalari Morze SOS ni beradi. Ovoz uchun brauzer ovozi yoqilgan bo'lsin.",b(c,w){const z=c("buz",160,200);w("B.D6",z+".p");w(z+".n","B.GND");ach(c,w,"D13",300)},code:`void dot() {
+  digitalWrite(13, HIGH); tone(6, 800); delay(150);
+  digitalWrite(13, LOW); noTone(6); delay(150);
+}
+void dash() {
+  digitalWrite(13, HIGH); tone(6, 800); delay(450);
+  digitalWrite(13, LOW); noTone(6); delay(150);
+}
+void setup() {
+  pinMode(13, OUTPUT); pinMode(6, OUTPUT);
+}
+void loop() {
+  dot(); dot(); dot();
+  dash(); dash(); dash();
+  dot(); dot(); dot();
+  delay(1500);
+}`},
+{n:"10. Voltmetr (Serial)",d:"Potensiometr kuchlanishini A0 da o'qib, Serial monitorga volt sifatida yozadi: V = analogRead · 5 / 1023.",b(c,w){const p=c("pot",300,160,{v:.3});w("B.5V",p+".t");w(p+".b","B.GND");w(p+".w","B.A0")},code:`void setup() {
+  Serial.begin(9600);
+}
+void loop() {
+  float volt = analogRead(A0) * 5.0 / 1023.0;
+  Serial.print("Kuchlanish: ");
+  Serial.println(volt);
+  delay(500);
+}`},
+{n:"11. Xato: rezistorsiz LED",d:"LED to'g'ridan-to'g'ri D13 ga ulangan. Tok 40 mA dan oshadi — LED va pin kuyadi. Real hayotda shunday bo'ladi. Ishga tushirib ko'ring, so'ng Tiklash.",b(c,w){const l=c("led",300,200,{col:0});w("B.D13",l+".A");w(l+".K","B.GND")},code:`void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+}`},
+{n:"12. Bo'sh stol",d:"Qismlarni o'zingiz qo'shing, simlarni o'zingiz ulang va kod yozing.",b(){},code:`void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}`}];
+$("apre").innerHTML=PS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join("");
+$("apre").onchange=e=>ld(+e.target.value);
+$("apal").innerHTML=Object.keys(AT).map(t=>`<button data-a="${t}">＋ ${AT[t].n}</button>`).join("");
+$("apal").onclick=e=>{const t=e.target.dataset.a;if(t){addc(t);ad()}};
+function addc(t,x,y,o){const c={id:"c"+nid++,t,x:x||(120+(nid%5)*90),y:y||(150+(nid%3)*60),R:220,col:0,v:.5,on:false,...o};ac.push(c);dirty=true;return c.id}
+function ld(i){AR.n++;aRun=false;snd(0);st={};sa={};ac=[];aw=[];aSel=null;apend=null;nid=100;PS[i].b((t,x,y,o)=>addc(t,x,y,o),(a,b)=>aw.push({id:"w"+nid++,a,b}));$("apre").value=i;$("code2").value=PS[i].code;$("ser2").innerHTML="";$("adesc").innerHTML=`<b>${PS[i].n}</b><p>${PS[i].d}</p>`;dirty=true;ctl();ad()}
+function glyph(c){const lv=S.lv[c.id]||0;switch(c.t){
+ case"led":{const k=LC[c.col][0];return`${lv?`<circle r="28" fill="${k}" opacity="${lv*.35}" stroke="none"/>`:""}<path d="M0-28V-14M0 14V28"/><circle r="14" fill="${k}" fill-opacity="${c.burn?.05:.12+lv*.88}"/><path d="M-7-5H7L0 7zM-7 7H7"/><text x="20" y="4" stroke="none">${c.burn?"KUYDI":((S.I[c.id]||0)*1000).toFixed(1)+" mA"}</text>`}
+ case"res":return`<path d="M-34 0H-22l4-9 8 18 8-18 8 18 4-9H34"/><text y="-14" text-anchor="middle" stroke="none">${c.R>=1000?c.R/1000+"kΩ":c.R+"Ω"}</text>`;
+ case"btn":return`<path d="M-30 0H-14M14 0H30"/><circle cx="-14" r="3"/><circle cx="14" r="3"/><rect class="pb" x="-18" y="${c.on?-8:-18}" width="36" height="10" rx="3" fill="${c.on?"#555":"#d33"}"/><text y="22" text-anchor="middle" stroke="none">${c.on?"BOSILDI":"tugma"}</text>`;
+ case"buz":return`<path d="M0-28V-14M0 14V28"/><circle r="14" fill="#778"/><text y="4" text-anchor="middle" stroke="none" style="fill:#fff">♪</text>${aRun&&S.buzz?`<path d="M20-8q8 8 0 16M28-14q14 14 0 28"/>`:""}`;
+ case"pot":return`<rect x="-34" y="-8" width="68" height="16" rx="8" fill="var(--paper)"/><circle cx="${-34+68*c.v}" r="9" fill="var(--lit)"/><path d="M0 8V28"/><text y="-14" text-anchor="middle" stroke="none">${Math.round(c.v*100)}%</text>`;
+ case"ldr":return`<path d="M-34 0H-16M16 0H34M-8-6l8 12 8-12"/><circle r="16" fill="none"/><path d="M-20-24l8 8M-6-26l4 10" stroke="#f2b01e"/><text y="32" text-anchor="middle" stroke="none">☀ ${Math.round(c.v*100)}%</text>`;
+ case"srv":{let ang=90;for(const p of PN){if(sa[p]!==undefined&&S.net("B."+p)==S.net(c.id+".S"))ang=sa[p]}const a=Math.PI*(1-ang/180);return`<rect x="-34" y="-22" width="68" height="44" rx="4" fill="#335"/><path d="M0-6L${(Math.cos(a)*22).toFixed(1)} ${(-6-Math.sin(a)*22).toFixed(1)}" stroke="#fff" stroke-width="5"/><circle cy="-6" r="5" fill="#ddd"/><path d="M-24 22V30M0 22V30M24 22V30"/><text y="-28" text-anchor="middle" stroke="none">${ang}°</text>`}}}
+function ad(){
+ if(dirty){S=asolve();dirty=false}
+ let h=`<rect x="8" y="8" width="624" height="56" rx="8" fill="#0f7c86" stroke="#06454b"/><text x="16" y="26" style="fill:#fff;font-size:12px;font-weight:700">ARDUINO UNO</text><circle cx="612" cy="20" r="5" fill="${S.V("B.D13")>2.5?"#ffd23f":"#463"}"/>`;
+ aw.forEach(w=>{const a=apos(w.a),b=apos(w.b),m=(a[1]+b[1])/2,v=S.V(w.a)>2.5;h+=`<path class="w${v?" live":""}" d="M${a[0]} ${a[1]}V${m}H${b[0]}V${b[1]}" stroke="${v?"#c0392b":"#2468b8"}" data-w="${w.id}"/>`});
+ PN.forEach((p,i)=>{h+=`<text transform="translate(${BX(i)+3} 58) rotate(-90)" style="fill:#fff;font-size:9px">${p}</text><circle class="pin${apend=="B."+p?" pd":""}" data-p="B.${p}" cx="${BX(i)}" cy="64" r="6"/>`});
+ ac.forEach(c=>{h+=`<g class="c${c.id==aSel?" sel":""}" data-id="${c.id}" transform="translate(${c.x} ${c.y})" fill="none" stroke="currentColor" stroke-width="2"><rect x="-40" y="-34" width="80" height="68" fill="transparent" stroke="${c.id==aSel?"var(--lit)":"none"}" stroke-dasharray="4"/>${glyph(c)}`;
+  for(const k in AT[c.t].p)h+=`<circle class="pin${apend==c.id+"."+k?" pd":""}" data-p="${c.id}.${k}" cx="${AT[c.t].p[k][0]}" cy="${AT[c.t].p[k][1]}" r="6"/>`;h+="</g>"});
+ AS.innerHTML=h;
+ const M=[...S.msg];ac.forEach(c=>{if(c.burn)M.push("LED kuydi: tok 30 mA dan oshdi. Rezistor qo'ying (Tiklash bosing).")});PN.forEach(p=>{if(st[p]&&st[p].dead)M.push(p+" pini 40 mA dan oshib kuydi. Rezistor qo'ying (Tiklash bosing).")});
+ $("amsg").textContent=M.length?M.join(" "):(aRun?"Dastur ishlayapti.":"Sxema tayyor. Kodni ishga tushiring.");$("amsg").className="msg "+(M.length?"bad":"");
+ snd(aRun&&S.buzz?S.freq:0)}
+function ctl(){const c=ac.find(z=>z.id==aSel),e=$("ctl");if(!c){e.textContent="Qismni tanlash uchun ustiga bosing.";return}
+ e.innerHTML=`<b>${AT[c.t].n}</b>`+(c.t=="res"?`<select id="cv">${RV.map(v=>`<option value="${v}"${v==c.R?" selected":""}>${v>=1000?v/1000+" kΩ":v+" Ω"}</option>`).join("")}</select>`:c.t=="led"?`<select id="cv">${["Qizil","Sariq","Yashil","Ko'k"].map((n,i)=>`<option value="${i}"${i==c.col?" selected":""}>${n}</option>`).join("")}</select>`:c.t=="pot"||c.t=="ldr"?`<input id="cv" type="range" min="0" max="100" value="${c.v*100}" style="width:160px">`:"")+`<button id="cd">🗑 O'chirish</button>`;
+ if($("cv"))$("cv").oninput=ev=>{const v=+ev.target.value;if(c.t=="res")c.R=v;else if(c.t=="led"){c.col=v;c.burn=0}else c.v=v/100;dirty=true;ad()};
+ $("cd").onclick=()=>arm(c.id)}
+function arm(id){ac=ac.filter(c=>c.id!=id);aw=aw.filter(w=>!w.a.startsWith(id+".")&&!w.b.startsWith(id+"."));if(aSel==id)aSel=null;dirty=true;ctl();ad()}
+const apt=e=>{const p=AS.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(AS.getScreenCTM().inverse())};
+AS.addEventListener("pointerdown",e=>{if(e.button||e.target.closest(".pin"))return;const g=e.target.closest("[data-id]");if(!g)return;const c=ac.find(z=>z.id==g.dataset.id),p=apt(e);
+ if(aDel){arm(c.id);return}
+ if(e.target.closest(".pb")){c.on=true;dirty=true;ad();return}
+ ag={c,dx:p.x-c.x,dy:p.y-c.y,sx:p.x,sy:p.y,m:0}});
+addEventListener("pointermove",e=>{if(!ag)return;const p=apt(e);if(Math.hypot(p.x-ag.sx,p.y-ag.sy)>4)ag.m=1;if(ag.m){ag.c.x=Math.max(40,Math.min(600,Math.round((p.x-ag.dx)/10)*10));ag.c.y=Math.max(110,Math.min(490,Math.round((p.y-ag.dy)/10)*10));ad()}});
+addEventListener("pointerup",()=>{let r=0;ac.forEach(c=>{if(c.t=="btn"&&c.on){c.on=false;r=1}});if(ag){if(!ag.m){aSel=ag.c.id;ctl();r=1}ag=null;r=1}if(r){dirty=true;ad()}});
+AS.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(aDel&&w){aw=aw.filter(z=>z.id!=w.dataset.w);dirty=true;ad();return}
+ const p=e.target.closest(".pin");if(!p)return;const k=p.dataset.p;
+ if(!apend)apend=k;else if(apend!=k){if(!aw.some(z=>(z.a==apend&&z.b==k)||(z.a==k&&z.b==apend)))aw.push({id:"w"+nid++,a:apend,b:k});apend=null;dirty=true}else apend=null;ad()});
+AS.addEventListener("contextmenu",e=>{e.preventDefault();const w=e.target.closest("[data-w]"),g=e.target.closest("[data-id]");if(w){aw=aw.filter(z=>z.id!=w.dataset.w);dirty=true;ad()}else if(g)arm(g.dataset.id)});
+$("ar").onclick=()=>{AR.n++;st={};sa={};dirty=true;$("ser2").innerHTML="";aRun=true;ad();
+ const wr=(p,v,du,tf)=>{const k=pn(p),s=st[k]=st[k]||{};if(s.dead)return;s.m=1;s.v=v;s.duty=du;s.tf=tf||0;dirty=true;ad()};
+ exec($("code2").value,{pinMode(p,m){const k=pn(p),s=st[k]=st[k]||{};s.m=m==1?1:m==2?2:0;s.v=0;s.duty=1;dirty=true;ad()},
+  digitalWrite(p,v){const k=pn(p),s=st[k]=st[k]||{};if(s.m==1)wr(p,v?1:0,1);else{s.m=v?2:0;dirty=true;ad()}},
+  analogWrite(p,v){wr(p,v>0?1:0,Math.min(1,v/255))},tone(p,f){wr(p,1,1,f)},noTone(p){wr(p,0,1,0)},
+  digitalRead(p){if(dirty){S=asolve();dirty=false}return S.V("B."+pn(p))>2.5?1:0},
+  analogRead(p){if(dirty){S=asolve();dirty=false}return Math.max(0,Math.min(1023,Math.round(S.V("B."+pn(p))*1023/5)))},
+  servo(p,a){sa[pn(p)]=a;ad()}},AR,alog).then(()=>{})};
+$("ax").onclick=()=>{AR.n++;aRun=false;st={};dirty=true;ad();alog("To'xtatildi")};
+$("af").onclick=()=>ld(+$("apre").value);
+$("ac").onclick=()=>{aw=[];apend=null;dirty=true;ad()};
+$("ad_").onclick=e=>{aDel=!aDel;e.target.classList.toggle("on",aDel)};
+// ---- sahifalar, mavzu ----
+$("cards").innerHTML=[["v-house","Uyni elektr montaj qilish","Shit, avtomat, kalit, chiroq, rozetka. Simlarni qo'lda yoki avtomatik ulang, qisqa tutashuvni sinang.","src"],["v-ard","Arduino laboratoriyasi","Tayyor sxemalar: LED, tugma, svetofor, buzzer, dimmer. Rezistor qiymatini o'zgartiring, kod yozing.","ard"],["v-guide","Qo'llanma","Elektronika asoslari va Arduino sxemalari tushuntirilgan.","lamp"]].map(c=>`<button class="big" data-go="${c[0]}"><svg viewBox="-56 -40 112 80" fill="none" stroke="currentColor" stroke-width="2">${icon(c[3])}</svg><b>${c[1]}</b><span>${c[2]}</span></button>`).join("");
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==id));HR.n++;AR.n++;active=false;relay=false;led=false;aRun=false;snd(0);if(id=="v-house")draw();if(id=="v-ard")ad();scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("th").onclick=()=>{const dk=document.documentElement.dataset.th=="dark";document.documentElement.dataset.th=dk?"":"dark";$("th").textContent=dk?"🌙 Tun":"☀ Kun";draw();ad()};
+sample();ld(0);
+if(matchMedia("(prefers-color-scheme:dark)").matches)$("th").click();
+</script></body></html>
