@@ -1,0 +1,27 @@
+# main'ga har yuklanganda saytni https://amirjonmirsadiyev-dot.github.io/talabalar-arxivi/ ga chiqaradi
+name: Saytni chiqarish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: sayt
+  cancel-in-progress: true
+jobs:
+  chiqar:
+    runs-on: ubuntu-24.04-arm
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: d
+        uses: actions/deploy-pages@v5
