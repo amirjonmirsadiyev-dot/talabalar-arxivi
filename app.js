@@ -74,7 +74,7 @@
     return `<section class="wrap"><nav class="yol"><a href="#/">Fanlar</a> / <a href="#/${f.id}/${d.tur}">${esc(f.nom)}, ${TUR[d.tur].toLowerCase()}</a></nav>
       <div class="dars-bosh"><div><h1>${esc(d.nom)}</h1><p>${[darsNomi(d), esc(d.sana)].filter(Boolean).join(", ")}</p></div>
       <button class="tugma" type="button" id="chop">Chop etish yoki PDF</button></div>
-      <div class="betlar">${d.r.map(([w, h], n) => `<figure class="${w > h ? "keng" : ""}">
+      <div class="betlar">${d.r.map(([w, h], n) => `<figure class="${w > h * 1.2 ? "keng" : ""}">
         <button type="button" data-n="${n}" aria-label="${n + 1}-rasmni kattalashtirish"><img src="${rasm(d, n + 1)}" width="${w}" height="${h}" alt="${esc(d.nom)}, ${n + 1}-rasm" ${n > 1 ? 'loading="lazy"' : ""}></button>
         <figcaption>${n + 1} / ${d.r.length}</figcaption></figure>`).join("")}</div>
       <nav class="navbat" aria-label="Boshqa darslar">${yon(D[i - 1], (x) => "‹ " + x)}${yon(D[i + 1], (x) => x + " ›")}</nav></section>`;
